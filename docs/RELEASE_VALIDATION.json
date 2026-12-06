@@ -1,0 +1,41 @@
+{
+  "version": "3.16.2",
+  "baseVersion": "3.16.1",
+  "testsPassed": 89,
+  "parameterSectionsHiddenInMacroChat": true,
+  "fullItemAndInterfaceDescriptionsPreserved": true,
+  "all118CatalogEntriesChecked": true,
+  "gameplayControlsPreserved": true,
+  "unchangedFiles": {
+    "packs": 227,
+    "assets": 260
+  },
+  "browserPreview": {
+    "fullParameterBlocks": 6,
+    "chatParameterBlocks": 0,
+    "controlsPreserved": true,
+    "headings": [
+      "Применение",
+      "Результат",
+      "Ограничения",
+      "Применение",
+      "Результат",
+      "Ограничения",
+      "Применение",
+      "Результат",
+      "Ограничения",
+      "Применение",
+      "Результат",
+      "Ограничения",
+      "Применение",
+      "Результат",
+      "Ограничения",
+      "Применение",
+      "Результат",
+      "Ограничения"
+    ],
+    "mobileOverflow": false
+  },
+  "liveFoundryWorldTested": false,
+  "independentReview": "3.16.1 base reviewed previously; this scoped chat patch verified by regression and browser tests"
+}

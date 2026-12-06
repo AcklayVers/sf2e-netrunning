@@ -1,0 +1,22 @@
+{
+  "NETBREACH.Settings.DefaultTime.Name": "Default time",
+  "NETBREACH.Settings.DefaultTime.Hint": "Number of seconds used when starting the mini-game.",
+  "NETBREACH.Settings.Sound.Name": "Interface sounds",
+  "NETBREACH.Settings.Sound.Hint": "Play short synthesized interface signals.",
+  "NETBREACH.Notify.MacroCreated": "The NET//BREACH macro was created.",
+  "NETBREACH.Notify.GMOnly": "Only a GM can send a hacking session to another player.",
+  "NETBREACH.Notify.NoUsers": "No active players are available.",
+  "NETBREACH.Notify.Sent": "Hacking session sent to {name}.",
+  "NETBREACH.Notify.Aborted": "Hacking session aborted.",
+  "NETBREACH.Chat.Success": "INTRUSION SUCCESSFUL",
+  "NETBREACH.Chat.Failure": "INTRUSION REJECTED",
+  "SF2ENET.Name": "Netrunning for Starfinder 2e",
+  "SF2ENET.OpenRulesJournal": "Open the Netrunning rules journal",
+  "SF2ENET.OpenArchetypeJournal": "Open the Netrunner archetype journal",
+  "SF2ENET.ControlPanel": "Cyberdeck control panel",
+  "SF2ENET.CompendiumOnly": "Content is stored only in module compendiums",
+  "SF2ENET.TraitNetrunner": "Netrunner",
+  "SF2ENET.TraitDescriptionNetrunner": "This feat belongs to the Netrunner archetype and its cyberdeck, program, and network-action subsystem.",
+  "SF2ENET.TraitOverclock": "Overclock",
+  "SF2ENET.TraitDescriptionOverclock": "This feat pushes the cyberdeck beyond normal limits and usually creates or interacts with Overheat."
+}

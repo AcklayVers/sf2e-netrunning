@@ -1,0 +1,33 @@
+[
+  {
+    "_id": "075f19cc10b75e24",
+    "name": "Посланник",
+    "type": "Item",
+    "folder": null,
+    "sorting": "a",
+    "sort": 0,
+    "color": "#15556b",
+    "flags": {
+      "sf2e-netrunning": {
+        "version": "3.16.0"
+      }
+    },
+    "description": ""
+  },
+  {
+    "_id": "51a8d208d3f09194",
+    "name": "01 уровень",
+    "type": "Item",
+    "folder": "075f19cc10b75e24",
+    "sorting": "a",
+    "sort": 1000,
+    "color": "#15556b",
+    "flags": {
+      "sf2e-netrunning": {
+        "version": "3.16.0",
+        "level": 1
+      }
+    },
+    "description": ""
+  }
+]

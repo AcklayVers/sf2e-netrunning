@@ -1,0 +1,22 @@
+{
+  "SF2ENET.Name": "Нетраннинг для Starfinder 2e",
+  "SF2ENET.OpenRulesJournal": "Открыть журнал правил нетраннинга",
+  "SF2ENET.OpenArchetypeJournal": "Открыть журнал архетипа Нетраннера",
+  "SF2ENET.ControlPanel": "Панель кибердеки",
+  "SF2ENET.CompendiumOnly": "Контент хранится только в библиотеке компедиумов",
+  "SF2ENET.TraitNetrunner": "Нетраннер",
+  "SF2ENET.TraitDescriptionNetrunner": "Способность относится к архетипу Нетраннера и его подсистеме кибердеки, программ и сетевых действий.",
+  "SF2ENET.TraitOverclock": "Overclock",
+  "SF2ENET.TraitDescriptionOverclock": "Способность использует форсированный разгон кибердеки, обычно создаёт Перегрев или взаимодействует с ним.",
+  "NETBREACH.Settings.DefaultTime.Name": "Время по умолчанию",
+  "NETBREACH.Settings.DefaultTime.Hint": "Количество секунд перед запуском мини-игры.",
+  "NETBREACH.Settings.Sound.Name": "Звуковые сигналы",
+  "NETBREACH.Settings.Sound.Hint": "Воспроизводить короткие синтезированные сигналы интерфейса.",
+  "NETBREACH.Notify.MacroCreated": "Макрос NET//BREACH создан в папке макросов.",
+  "NETBREACH.Notify.GMOnly": "Только мастер может отправлять взлом другому игроку.",
+  "NETBREACH.Notify.NoUsers": "Нет доступных активных игроков.",
+  "NETBREACH.Notify.Sent": "Сеанс взлома отправлен игроку: {name}.",
+  "NETBREACH.Notify.Aborted": "Сеанс взлома прерван.",
+  "NETBREACH.Chat.Success": "ПРОНИКНОВЕНИЕ УСПЕШНО",
+  "NETBREACH.Chat.Failure": "ПРОНИКНОВЕНИЕ ОТКЛОНЕНО"
+}

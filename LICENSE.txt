@@ -1,0 +1,3 @@
+Homebrew rules text and module code are provided for personal tabletop use.
+Starfinder and associated rules terminology are property of Paizo Inc. Foundry Virtual Tabletop is property of Foundry Gaming LLC.
+This module contains no Paizo artwork or proprietary book text; it relies on icons included with the installed SF2e system and on original homebrew adaptation text.

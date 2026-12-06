@@ -1,0 +1,281 @@
+{
+  "id": "sf2e-netrunning",
+  "title": "Нетраннинг для Starfinder 2e",
+  "description": "Нетраннинг для Starfinder 2e: четыре подкласса, архетип FA, 118 описаний оборудования и программ, русские правила и интерфейс.",
+  "version": "3.16.2",
+  "authors": [
+    {
+      "name": "Acklay Vers & OpenAI"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14.361",
+    "verified": "14.365",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "sf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "1.6.0",
+          "verified": "1.6.1"
+        }
+      }
+    ],
+    "recommends": [
+      {
+        "id": "pf2e-anachronism",
+        "type": "module",
+        "compatibility": {
+          "minimum": "2.4.0"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.mjs",
+    "scripts/breach-protocol.mjs",
+    "scripts/item-image-migration.mjs",
+    "scripts/subclass-actions.mjs",
+    "scripts/description-migration.mjs"
+  ],
+  "styles": [
+    "styles/netrunning.css",
+    "styles/breach-protocol.css"
+  ],
+  "languages": [
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "lang/ru.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "readme": "README.md",
+  "license": "LICENSE.txt",
+  "type": "module",
+  "socket": true,
+  "media": [
+    {
+      "type": "icon",
+      "url": "modules/sf2e-netrunning/assets/icons/illustrated/cyberdecks/deck-standard.webp",
+      "caption": "Кибердека"
+    }
+  ],
+  "packs": [
+    {
+      "name": "netrunner-actions",
+      "label": "Нетраннер — основные действия",
+      "path": "packs/netrunner-actions-31542",
+      "type": "Item",
+      "system": "sf2e"
+    },
+    {
+      "name": "netrunner-quickhacks-v2",
+      "label": "Нетраннер — быстрые скрипты",
+      "path": "packs/netrunner-quickhacks-v2-31601",
+      "type": "Item",
+      "system": "sf2e"
+    },
+    {
+      "name": "netrunner-programs-v2",
+      "label": "Нетраннер — программы",
+      "path": "packs/netrunner-programs-v2-31601",
+      "type": "Item",
+      "system": "sf2e"
+    },
+    {
+      "name": "netrunner-programs-2070-v1",
+      "label": "Нетраннер — программы 2070-х",
+      "path": "packs/netrunner-programs-2070-v1-31601",
+      "type": "Item",
+      "system": "sf2e"
+    },
+    {
+      "name": "netrunner-black-ice-v2",
+      "label": "Нетраннер — Чёрный ЛЁД",
+      "path": "packs/netrunner-black-ice-v2-31601",
+      "type": "Item",
+      "system": "sf2e"
+    },
+    {
+      "name": "netrunner-black-ice-2070-v1",
+      "label": "Нетраннер — Чёрный ЛЁД 2070-х",
+      "path": "packs/netrunner-black-ice-2070-v1-31601",
+      "type": "Item",
+      "system": "sf2e"
+    },
+    {
+      "name": "netrunner-digital-actors-v1",
+      "label": "Нетраннер — цифровые актёры и демоны",
+      "path": "packs/netrunner-digital-actors-v1-31542",
+      "type": "Actor",
+      "system": "sf2e"
+    },
+    {
+      "name": "netrunner-digital-actors-2070-v1",
+      "label": "Нетраннер — цифровые актёры 2070-х",
+      "path": "packs/netrunner-digital-actors-2070-v1-31542",
+      "type": "Actor",
+      "system": "sf2e"
+    },
+    {
+      "name": "netrunner-cyberdecks-v2",
+      "label": "Нетраннер — кибердеки",
+      "path": "packs/netrunner-cyberdecks-v2-31601",
+      "type": "Item",
+      "system": "sf2e"
+    },
+    {
+      "name": "netrunner-hardware-v2",
+      "label": "Нетраннер — аппаратные модули",
+      "path": "packs/netrunner-hardware-v2-31601",
+      "type": "Item",
+      "system": "sf2e"
+    },
+    {
+      "name": "netrunner-implants-v2",
+      "label": "Нетраннер — киберимпланты",
+      "path": "packs/netrunner-implants-v2-31601",
+      "type": "Item",
+      "system": "sf2e"
+    },
+    {
+      "name": "netrunner-effects",
+      "label": "Нетраннер — эффекты",
+      "path": "packs/netrunner-effects-31542",
+      "type": "Item",
+      "system": "sf2e"
+    },
+    {
+      "name": "netrunner-feats-v2",
+      "label": "Нетраннер — способности архетипа",
+      "path": "packs/netrunner-feats-v2-31600",
+      "type": "Item",
+      "system": "sf2e"
+    },
+    {
+      "name": "netrunner-journals-v4",
+      "label": "Нетраннер — полные журналы правил",
+      "path": "packs/netrunner-journals-v4-31601",
+      "type": "JournalEntry"
+    },
+    {
+      "name": "netrunner-macros",
+      "label": "Нетраннер — макросы",
+      "path": "packs/netrunner-macros-31542",
+      "type": "Macro"
+    },
+    {
+      "name": "netrunner-subclasses",
+      "label": "Нетраннер — подклассы",
+      "path": "packs/netrunner-subclasses-31600",
+      "type": "Item",
+      "system": "sf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "netrunner-subclass-feats",
+      "label": "Нетраннер — способности подклассов",
+      "path": "packs/netrunner-subclass-feats-31600",
+      "type": "Item",
+      "system": "sf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "netrunner-subclass-actions",
+      "label": "Нетраннер — действия подклассов",
+      "path": "packs/netrunner-subclass-actions-31600",
+      "type": "Item",
+      "system": "sf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Нетраннинг для SF2e",
+      "color": "#22a6b3",
+      "sorting": "m",
+      "packs": [],
+      "folders": [
+        {
+          "name": "Правила и архетип",
+          "color": "#6c5ce7",
+          "sorting": "m",
+          "packs": [
+            "netrunner-journals-v4",
+            "netrunner-feats-v2",
+            "netrunner-macros",
+            "netrunner-subclasses",
+            "netrunner-subclass-feats",
+            "netrunner-subclass-actions"
+          ],
+          "folders": []
+        },
+        {
+          "name": "Действия и скрипты",
+          "color": "#0984e3",
+          "sorting": "m",
+          "packs": [
+            "netrunner-actions",
+            "netrunner-quickhacks-v2",
+            "netrunner-effects"
+          ],
+          "folders": []
+        },
+        {
+          "name": "Программы и Чёрный ЛЁД",
+          "color": "#d63031",
+          "sorting": "m",
+          "packs": [
+            "netrunner-programs-v2",
+            "netrunner-black-ice-v2",
+            "netrunner-digital-actors-v1"
+          ],
+          "folders": [
+            {
+              "name": "2070-е",
+              "color": "#e17055",
+              "sorting": "m",
+              "packs": [
+                "netrunner-programs-2070-v1",
+                "netrunner-black-ice-2070-v1",
+                "netrunner-digital-actors-2070-v1"
+              ],
+              "folders": []
+            }
+          ]
+        },
+        {
+          "name": "Кибердеки и оборудование",
+          "color": "#00b894",
+          "sorting": "m",
+          "packs": [
+            "netrunner-cyberdecks-v2",
+            "netrunner-hardware-v2",
+            "netrunner-implants-v2"
+          ],
+          "folders": []
+        }
+      ]
+    }
+  ],
+  "url": "https://github.com/AcklayVers/sf2e-netrunning",
+  "manifest": "https://github.com/AcklayVers/sf2e-netrunning/releases/latest/download/module.json",
+  "download": "https://github.com/AcklayVers/sf2e-netrunning/releases/download/v3.16.2/sf2e-netrunning.zip"
+}

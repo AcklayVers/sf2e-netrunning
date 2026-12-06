@@ -1,0 +1,98 @@
+{
+  "sourceArchive": "pf2e-ru.zip",
+  "sha256": "eabbcd6b6a1597c768cd29f521be96b3bb60179a6f142639564440f6236f1fc1",
+  "terms": {
+    "Create a Diversion": {
+      "name": "Отвлечь внимание",
+      "file": "pf2e-ru/data/community/sf2e/packs/sf2e.actions.json"
+    },
+    "Debilitating Strike": {
+      "name": "Ослабляющий удар",
+      "file": "pf2e-ru/data/community/pf2e/packs/pf2e.classfeatures.json"
+    },
+    "Recall Knowledge": {
+      "name": "Вспомнить информацию",
+      "file": "pf2e-ru/data/community/sf2e/packs/sf2e.actions.json"
+    },
+    "Strike": {
+      "name": "Удар",
+      "file": "pf2e-ru/data/community/sf2e/packs/sf2e.actions.json"
+    },
+    "Take Cover": {
+      "name": "Укрыться",
+      "file": "pf2e-ru/data/community/sf2e/packs/sf2e.actions.json"
+    },
+    "Devise a Stratagem": {
+      "name": "Придумать стратагему",
+      "file": "pf2e-ru/data/community/pf2e/packs/pf2e.classfeatures.json"
+    },
+    "Pursue a Lead": {
+      "name": "Расследовать дело",
+      "file": "pf2e-ru/data/community/pf2e/packs/pf2e.actionspf2e.json"
+    },
+    "Sneak Attack": {
+      "name": "Внезапная атака",
+      "file": "pf2e-ru/data/community/pf2e/packs/pf2e.classfeatures.json"
+    },
+    "Strategic Strike": {
+      "name": "Стратегический удар",
+      "file": "pf2e-ru/data/community/pf2e/packs/pf2e.classfeatures.json"
+    },
+    "Palatine Detective": {
+      "name": "Детектив Княжьего Ока",
+      "file": "pf2e-ru/data/community/pf2e/packs/pf2e.classfeatures.json"
+    },
+    "Eldritch Trickster": {
+      "name": "Таинственный трикстер",
+      "file": "pf2e-ru/data/community/pf2e/packs/pf2e.classfeatures.json"
+    },
+    "Off-Guard": {
+      "name": "Застигнут врасплох",
+      "file": "pf2e-ru/data/community/sf2e/packs/sf2e.conditions.json"
+    },
+    "Lead by Example": {
+      "name": "Лидерство на примере",
+      "file": "pf2e-ru/data/community/pf2e/packs/pf2e.feats-srd.json"
+    },
+    "Aim": {
+      "name": "Прицеливание",
+      "file": "pf2e-ru/data/community/sf2e/packs/sf2e.actions.json"
+    },
+    "Digital Assessment!": {
+      "name": "Цифровая оценка!",
+      "file": "pf2e-ru/data/community/sf2e/packs/sf2e.actions.json"
+    },
+    "Infosphere Director": {
+      "name": "Руководитель инфосферы",
+      "file": "pf2e-ru/data/community/sf2e/packs/sf2e.class-features.json"
+    },
+    "Infiltrator": {
+      "name": "Лазутчик",
+      "file": "pf2e-ru/data/community/sf2e/packs/sf2e.class-features.json"
+    },
+    "Glitching": {
+      "name": "Сбоящий",
+      "file": "pf2e-ru/data/community/sf2e/packs/sf2e.conditions.json"
+    },
+    "Digital Diversion": {
+      "name": "Цифровое отвлечение",
+      "file": "pf2e-ru/data/community/sf2e/packs/sf2e.feats.json"
+    },
+    "Get 'Em!": {
+      "name": "В атаку!",
+      "file": "pf2e-ru/data/community/sf2e/packs/sf2e.actions.json"
+    },
+    "Sabotage": {
+      "name": "Саботаж",
+      "file": "pf2e-ru/data/community/sf2e/packs/sf2e.actions.json"
+    },
+    "Palatine Detective Dedication": {
+      "name": "Посвящение детектива Княжьего Ока",
+      "file": "pf2e-ru/data/community/pf2e/packs/pf2e.feats-srd.json"
+    },
+    "Envoy Directives": {
+      "name": "Распоряжения посланника",
+      "file": "pf2e-ru/data/community/sf2e/packs/sf2e.class-features.json"
+    }
+  }
+}

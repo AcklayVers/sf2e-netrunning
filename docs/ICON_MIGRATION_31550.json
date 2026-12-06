@@ -1,0 +1,535 @@
+{
+  "passed": true,
+  "version": "3.15.50",
+  "newImages": 118,
+  "format": "WebP",
+  "width": 512,
+  "height": 512,
+  "removedImages": 98,
+  "removedBytes": 46777182,
+  "preservedTokenFiles": 23,
+  "allNewImagesUnchanged": true,
+  "nonVisualValuesPreserved": true,
+  "databaseUpdates": [
+    {
+      "file": "netrunner-cyberdecks-v2-31542.db",
+      "updated": 24
+    },
+    {
+      "file": "netrunner-effects-31542.db",
+      "updated": 44
+    }
+  ],
+  "native": {
+    "packs": 17,
+    "records": 486,
+    "changed": 68,
+    "updates": [
+      {
+        "pack": "netrunner-cyberdecks-v2-31542",
+        "updated": 24
+      },
+      {
+        "pack": "netrunner-effects-31542",
+        "updated": 44
+      }
+    ],
+    "allNonVisualValuesPreserved": true
+  },
+  "testsPassed": 23,
+  "testsFailed": 0,
+  "migrationAPI": "game.modules.get(\"sf2e-netrunning\").api.migrateItemIcons()",
+  "migrationAutoRun": "ready-primary-gm",
+  "removedFiles": [
+    {
+      "file": "assets/icons/quickhacks/quickhack-distract-enemies.webp",
+      "bytes": 1292932,
+      "sha256": "02c7920ec0483fa00b2aee7223bf3c032f708080f57c7a9fbcce5650c6f8943c"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-vehicle-self-destruct.webp",
+      "bytes": 1567338,
+      "sha256": "60646b781af3f7fc53cded83346af6f603341bdbf818310f5756d20421369e61"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-cyberpsychosis.webp",
+      "bytes": 1786548,
+      "sha256": "24d6f1a5242d79262124afc11e8e994aeabf36747fb2f70b09f6b3c0794ff46e"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-short-circuit.webp",
+      "bytes": 1001984,
+      "sha256": "64412f616ea973f5a48b118d48d094025d26592085f0fd037376f3ce27e201e7"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-device-overload.webp",
+      "bytes": 1604284,
+      "sha256": "42d4f06b3069ebed652427fbabcccdbeb9b36bfdc144d8e61d19016b2a8ac272"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-cyberware-malfunction.webp",
+      "bytes": 924276,
+      "sha256": "d5303938bbfbfbd0c807d213336969d139a86e4d2def126f8787a68befff3233"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-puppet.webp",
+      "bytes": 932166,
+      "sha256": "2f0e0254988c4b83e687bac55ca364f55dc6151a5403f05f6af20c5a2d984d3d"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-memory-wipe.webp",
+      "bytes": 1509944,
+      "sha256": "7eccf9007c178f98cedc7aa2f716766774a7ce7309a943be1c5c3adfb0a6f38d"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-camera-control.webp",
+      "bytes": 1225154,
+      "sha256": "0d449d9a3aa9e3d83988ea4a03a5d4f296f113917a6d486dc4bd48e0cb361df2"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-chip-eject.webp",
+      "bytes": 1308110,
+      "sha256": "2384fee479c6270f5dbd607d9fcf5d4b65d89e70c801f9c13eb3101cc5f963a1"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-sonic-shock.webp",
+      "bytes": 1528484,
+      "sha256": "0fb4f5be063f822044bbb0b1cb51562b3eb83fade9fa6eec9015e29f96e49bd2"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-take-control.webp",
+      "bytes": 1154190,
+      "sha256": "9b14054a4c0964ff630e8dca530de05955107d2e100975b8e4f2b178f3d9ef49"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-vehicle-overdrive.webp",
+      "bytes": 1366248,
+      "sha256": "5a2d76346f0f42e0110a9475e530af265045e4f0a3fbf190cc556d645f7e4a8c"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-grenade-detonation.webp",
+      "bytes": 1381638,
+      "sha256": "03e666417dcd6591b7255360354e4eabbb60031ece3b9c44e921eee4c35481bd"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-overheat.webp",
+      "bytes": 1543266,
+      "sha256": "2d3a8ab1a962cf1e93d37fcb27f6e4d0a99c2e875eaf813ee77672c3d69d812e"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-request-backup.webp",
+      "bytes": 1256400,
+      "sha256": "6970526fdc5d85de09fcad7a693f4112b61f7f71ea144c64e4de26e4fb2b9269"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-contagion.webp",
+      "bytes": 1626090,
+      "sha256": "1316191165c5953ec1158bb328ca50f652412bcc98983dbdee02eb2ab7b2b62c"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-slow.webp",
+      "bytes": 1416500,
+      "sha256": "fab269b514f31fcdddef9a91da9e7794a307d7cb32767efc5dd7ad48fcf544ff"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-weapon-glitch.webp",
+      "bytes": 966428,
+      "sha256": "26c6360a4bde0cf6a9fdd499abb56d68aa2d24209e16925ac15b29e4499511e0"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-movement-degradation.webp",
+      "bytes": 1029398,
+      "sha256": "754b90f48ebb620e6352dfbe9bc394331447c9144d9443bc3e32fc663de8c205"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-bait.webp",
+      "bytes": 934824,
+      "sha256": "e0527e171c26d0452cde9fcf232a3e917b35f781eb8469ed48ff253d2aee6738"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-ping.webp",
+      "bytes": 1441062,
+      "sha256": "d4fc03bcfc01f3035288bad199f96409618f1593e4f0544e8a119f2a22465906"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-friendly-mode.webp",
+      "bytes": 1407872,
+      "sha256": "865dc42182ef39ff235c8234248f1f19a0afe1df5807a85bfb04e40988ae70b7"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-synapse-burnout.webp",
+      "bytes": 1635830,
+      "sha256": "7f3b609f359a61be68732fd7c568dbffd1a9311694735f1ae1bbfddeb3ee1f1d"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-assistance-mode.webp",
+      "bytes": 1555044,
+      "sha256": "55e04d608ff02ab84416ed27db0d0c039ae85f41c490bceff62bb2d7164af62b"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-suicide.webp",
+      "bytes": 1510114,
+      "sha256": "e217a2e61a6c19802929f8dc5083949e362f32d5051ffcac1a51b8650abffff2"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-system-reset.webp",
+      "bytes": 1422168,
+      "sha256": "0e911d4a8a3ecccae91b7b49bafd7b2a3344b41711eded445fe0c4ee6592557e"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-blackwall-breach.webp",
+      "bytes": 1379164,
+      "sha256": "dda8a14efb48476baf872ca6c8aeba2697dec68cc149275462bab441321baeae"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-remote-deactivation.webp",
+      "bytes": 1350670,
+      "sha256": "f71e0084dc42d5d7e2960811092fcb51af7fdfe0b3d69e8feea502396b4db442"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-reboot-optics.webp",
+      "bytes": 1542636,
+      "sha256": "3ea4827b47887aff160c239c70808f58d5af90304d8aaff69512fc538398f2d7"
+    },
+    {
+      "file": "assets/icons/quickhacks/quickhack-vehicle-brake.webp",
+      "bytes": 1350492,
+      "sha256": "b9179eacb66d68da7173ff65b4a71462e2c717b9571ee130e45abedea1ee427a"
+    },
+    {
+      "file": "assets/icons/programs/program-deckcrasher.webp",
+      "bytes": 96698,
+      "sha256": "9bef91e81c4da978855cc37b0131af5faec3c224f7a378d540d4892d373925e8"
+    },
+    {
+      "file": "assets/icons/programs/program-vrizzbolt.webp",
+      "bytes": 98752,
+      "sha256": "587146f6accd148bb5c99c11c769a377400beffa8a8e7787ab5a2d60d71d30d9"
+    },
+    {
+      "file": "assets/icons/programs/program-sword.webp",
+      "bytes": 52632,
+      "sha256": "0a0321264e7864287336e973c548e394528da3b65b4b250c442c58938a686dad"
+    },
+    {
+      "file": "assets/icons/programs/program-poison.webp",
+      "bytes": 101886,
+      "sha256": "d8e20a174777a07b4ab36ae38f1720bb9d71b78ab745cfa78b6a837ad194b2bd"
+    },
+    {
+      "file": "assets/icons/programs/program-speedy-gonzalvez.webp",
+      "bytes": 76512,
+      "sha256": "4e1ed62ebe03748b78828bc88eff52c02492407d5bfbc1f54e228ad9b4b49e27"
+    },
+    {
+      "file": "assets/icons/programs/program-flak.webp",
+      "bytes": 83600,
+      "sha256": "ef12d04206e93f57ce540101359d3399b5251630d7cd612ccff9eb204c84463f"
+    },
+    {
+      "file": "assets/icons/programs/program-worm.webp",
+      "bytes": 102174,
+      "sha256": "31219fdbbe96f5b75de4cf85babc08c29e63efbc407f9b9660df7f88976555dc"
+    },
+    {
+      "file": "assets/icons/programs/program-banhammer.webp",
+      "bytes": 83166,
+      "sha256": "572583b285e35be53c2aea945e91583b291f278c3ef65a90b3d457f969ab68a4"
+    },
+    {
+      "file": "assets/icons/programs/program-eraser.webp",
+      "bytes": 77690,
+      "sha256": "108907d990cbcd3caad8cd3750294257746a32c98ea2751750e046b33ec09a28"
+    },
+    {
+      "file": "assets/icons/programs/program-nervescrub.webp",
+      "bytes": 105734,
+      "sha256": "f4cf51d43c295498706b37b1340f80a8c2c144068594d46e5394c13eeb8949e7"
+    },
+    {
+      "file": "assets/icons/programs/program-shield.webp",
+      "bytes": 106574,
+      "sha256": "ffaba4f20cd5c013d7922f685b78a8dd5f289859a8a16b4eaf89a0d342dd7db3"
+    },
+    {
+      "file": "assets/icons/programs/program-hellbolt.webp",
+      "bytes": 97464,
+      "sha256": "a92030a953fba500cd92365c4c4276ebc2329e6ca45110bd80adddf501ad3d06"
+    },
+    {
+      "file": "assets/icons/programs/program-see-ya.webp",
+      "bytes": 92464,
+      "sha256": "67770bc79b7e25fc0299f3068caf9c42b5f6b29559f0137c6a07c267cea24e38"
+    },
+    {
+      "file": "assets/icons/programs/program-superglue.webp",
+      "bytes": 101374,
+      "sha256": "80c9623860955c9e93f40776d63a20ab71ce393437a6095f186ea788152bb7fb"
+    },
+    {
+      "file": "assets/icons/programs/program-armor.webp",
+      "bytes": 108024,
+      "sha256": "536bc64de4adcfdeb6475110c043a3d2c1853127d98286569e7defbcc314a7d8"
+    },
+    {
+      "file": "assets/icons/programs/2070/program-exdisk-cache.webp",
+      "bytes": 104284,
+      "sha256": "c7ff0b87e140b69c625df52a707e81db1cd0f2ccddbcda020c18c120a84bff27"
+    },
+    {
+      "file": "assets/icons/programs/2070/program-proxy-router.webp",
+      "bytes": 112210,
+      "sha256": "28ce829ba5747e09f640ecc121844429fa2380b8e5c7278d946c194bb07b347b"
+    },
+    {
+      "file": "assets/icons/programs/2070/program-blackwall-filter.webp",
+      "bytes": 96638,
+      "sha256": "b5a11b7c7ec15df0c1575811c39f01e846c00c4e6b3a9663094da17572dac80d"
+    },
+    {
+      "file": "assets/icons/programs/2070/program-queue-compiler.webp",
+      "bytes": 82478,
+      "sha256": "94aa79609864f328bfde169ccb6502dff1f1428526b4216229ec59eecab77e0a"
+    },
+    {
+      "file": "assets/icons/programs/2070/program-self-ice.webp",
+      "bytes": 108306,
+      "sha256": "c4a3a9490e3e91e7263e0d5e64c6647bc60122364878aa1c531d5f2969c8a18a"
+    },
+    {
+      "file": "assets/icons/programs/2070/program-trace-scrubber.webp",
+      "bytes": 99634,
+      "sha256": "a25f1d090d197e5a20a1e44e6e3fcd94a10f03e086bee16c17196db9fa38d709"
+    },
+    {
+      "file": "assets/icons/programs/2070/program-ram-reallocator.webp",
+      "bytes": 99472,
+      "sha256": "4699074b7927cf95afcc99ded44ef54d5995a58622a058efd7d832418e3f0ff1"
+    },
+    {
+      "file": "assets/icons/programs/2070/program-overclock-kernel.webp",
+      "bytes": 110396,
+      "sha256": "51641aed9fe1d71563c30392129465ed4da8c0da8d4659adb6f74f634acffc0b"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-raven-kestrel.webp",
+      "bytes": 58654,
+      "sha256": "d52f9052685c00e1a93f3d452dfb25404826fbbfd4424db9dea567dba392d828"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-zetatech-micromat.webp",
+      "bytes": 52830,
+      "sha256": "30ff0953a755db71c32bc0cb3e9538da6567c76c0f25c9201e1bf5fe02184411"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-militech-canto.webp",
+      "bytes": 56608,
+      "sha256": "b81405a65b2bc06cb1ad56751ef3cd8dc2d1bbf522eee4c384d1f675b375680d"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-zetatech-kaliya.webp",
+      "bytes": 44080,
+      "sha256": "69d7c779e1ceb668f4921c3ea3d711a1f47e5607b8606fe7d1ec5c5b61e3ddd2"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-arasaka-saiko.webp",
+      "bytes": 62390,
+      "sha256": "588c3c722b94a3561bddddabfe4f9cf3470ad93b35e3722c1e27a7f379c43906"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-raven-expert.webp",
+      "bytes": 50760,
+      "sha256": "b8389acb947bb39aa27b4cf4fb636d48e75ba6ea306dbfa024d7a693429ab095"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-netwatch-orix.webp",
+      "bytes": 40496,
+      "sha256": "5cae2edaa10acea480ac119366e5c848f47d3583ac7e40767b8df22edf3cf8a2"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-microtech-scout.webp",
+      "bytes": 43624,
+      "sha256": "ff0409df5aa42596ece9d31f3912fca503c59edcfbef4f09bb1953fad86dc39d"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-kirama-training.webp",
+      "bytes": 42376,
+      "sha256": "8af150eb74d6c1540f4a04fe4ddec028c9262c557a585962247df5028404d951"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-kendachi-zen.webp",
+      "bytes": 47142,
+      "sha256": "4dace8ec0ac69138183601a74703f86c33268f9145b7d3ffe79608fa2a2adeba"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-standard.webp",
+      "bytes": 37460,
+      "sha256": "2e39969c51b800ad0f52b98ce700621aec4dd6e7b88201c59ab91980b02991c4"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-sgi-immature-knight.webp",
+      "bytes": 57038,
+      "sha256": "be11368ef125b402fcdd244c8d7dfe27028861797c735e2259438ea5e230fb4c"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-kirama-entry.webp",
+      "bytes": 45214,
+      "sha256": "0b69ca60353198704aa16f066dc4d48b3f44654378cc64a8e35878ebfbb68231"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-raven-phoenix.webp",
+      "bytes": 62568,
+      "sha256": "fe21b38f7ca5f069524f5142c5f6dcd9e60be648f043004eead9a5a43734569f"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-blackwall-ghost.webp",
+      "bytes": 60284,
+      "sha256": "7f08ba1f189a0af861f200c7dd1ee0f344dd66038c9968e9f91c192423564150"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-sgi-spellbook.webp",
+      "bytes": 60022,
+      "sha256": "95d420fa73a5cc3755f2d28195830bf04ca3718d9ebaac6ffd412b36d4a83555"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-kirama-advanced.webp",
+      "bytes": 47664,
+      "sha256": "152535b9591659f82a4127a2745f4bcf217f68687d90af5168700107aafba7cf"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-raven-hummingbird.webp",
+      "bytes": 50454,
+      "sha256": "519f7a1a6929bde68f2f7d12acbe3cb74ad59e5680f4e57485aa6fefea262293"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-sgi-kerberos.webp",
+      "bytes": 62472,
+      "sha256": "ae5454b832b32ae3dbf0670dfc49979e94bd627531a23107aea5948f2e6b856e"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-poor.webp",
+      "bytes": 52176,
+      "sha256": "3e8a6b235851e6ea5d068f9db810d81bbfffc567a813302d06c1fe8e365ee93c"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-microtech-warrior.webp",
+      "bytes": 54562,
+      "sha256": "be181e3718e3d6ec8a2bdce6aa2e37b4a125e693da15ed99b4d6dc0a12f715f4"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-excellent.webp",
+      "bytes": 61292,
+      "sha256": "b20dffb27154d760be48b9456278fd99f01e4f09dabde281029ac885466a740c"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-zetatech-paraline.webp",
+      "bytes": 47818,
+      "sha256": "52c89e4a8927a38e454951faca9fc368025972fc3be5e86a5601e09882967562"
+    },
+    {
+      "file": "assets/icons/cyberdecks/deck-microtech-assault.webp",
+      "bytes": 49512,
+      "sha256": "61c2dc33ba50ecf7bcbfea4e0874e78864651b262c27f360c2929c949ad0c59d"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-snake-trap.webp",
+      "bytes": 83694,
+      "sha256": "e03567f110dcc4ccddc56bd77c1f624795c6bf7f103107bd7587bd39d47146c3"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-dna-lock.webp",
+      "bytes": 74292,
+      "sha256": "d4d1d5c721c867d34685cced8ced52dbd267a833c96ade4ea6d46b5c83b852d8"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-cats-instinct.webp",
+      "bytes": 62752,
+      "sha256": "a80e20f6ed766d37e52176f7ade85e3ef63a4b2e7544a765c96bac06d7bc6cfd"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-swamp-mist.webp",
+      "bytes": 78302,
+      "sha256": "5b50e77565ef5e3ef8399ab2498882a55bca56bf4eb2dd2d1f95a206704cf8e6"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-combat-recorder.webp",
+      "bytes": 79260,
+      "sha256": "128a6abdf1f1365f0f76253438ab5f3eb5851413193cff118adb969f2e7b2f26"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-bushido-accelerator.webp",
+      "bytes": 67904,
+      "sha256": "946587bdcdf72233d4562ebbd84f6a80876deee44ceaee5a32298c179936d3ca"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-hardened-circuitry.webp",
+      "bytes": 68374,
+      "sha256": "17788bbaf6f008f10f383451e1308a8a410c0b0f987ef948ca23fc48ea9bda07"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-forge.webp",
+      "bytes": 75540,
+      "sha256": "de43ab1ab372ab600b2310ce1fb592af53a9e5ccc802c4c1ab7bc981987c93fc"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-backup-drive.webp",
+      "bytes": 75668,
+      "sha256": "789a8d5de26b338de16d84445cc1fc53c942a09ccacf084d001888aa4eef5fb1"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-whirlwind.webp",
+      "bytes": 75876,
+      "sha256": "332ddd1c0c21b5ecc94357cf643a1630304dc0556ff24e2a8fba501a7ab94963"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-defense-sequencer.webp",
+      "bytes": 72060,
+      "sha256": "edc662284de541556311879143aee57a026dc29939d7ef554e74319d649e9f70"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-hungry-dragon.webp",
+      "bytes": 81724,
+      "sha256": "e0e8282f4f69d76d8609af5cf8983638c4a15d2dcab67fc6af2a0450bb84ab03"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-insulated-wiring.webp",
+      "bytes": 70280,
+      "sha256": "5fdb5caf82e77841641bf98516f9ef366bed348c8ec2437beb59f5c0317c45ef"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-speed-washer.webp",
+      "bytes": 76382,
+      "sha256": "935d4e391daec54256bb7eec338455335c2120ed1de08e3fd0205ab4f9ec4dc0"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-range-upgrade.webp",
+      "bytes": 74098,
+      "sha256": "f54c36e6b5dd43f0a252e8a22d8a3a581a5a498a3f78a245ea4f0791404a83dc"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-perfume-shop.webp",
+      "bytes": 75284,
+      "sha256": "52041e06165f71e236e62dc86e1cf3882c391705fa5ab5e16d6aabac379be6c8"
+    },
+    {
+      "file": "assets/icons/hardware/hardware-krash-barrier.webp",
+      "bytes": 75022,
+      "sha256": "e50bfb6e997664afcda77fb089d066498b9581429302ff1ba62fdf9e2e964687"
+    },
+    {
+      "file": "assets/icons/implants/implant-mega-drive.webp",
+      "bytes": 38902,
+      "sha256": "ebba49e825248dd4f3422309de5af0b9f506021b983935fafc5a28dfc87f24fa"
+    },
+    {
+      "file": "assets/icons/implants/implant-intrusion-ice.webp",
+      "bytes": 34982,
+      "sha256": "6e10eb89dbc80d33aeb0880aec8235304d6396ccf0941a4b6519d92e5293dc53"
+    },
+    {
+      "file": "assets/icons/implants/implant-cyberdeck-neuroport-slot.webp",
+      "bytes": 39874,
+      "sha256": "080db04bc3aaeb5a3d37f653f543c13b693615fc933ce8dbc3497807c61a8e22"
+    }
+  ]
+}

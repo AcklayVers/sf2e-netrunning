@@ -1,0 +1,142 @@
+[
+  {
+    "_id": "33223bdb7eae559f",
+    "name": "Плут",
+    "type": "Item",
+    "folder": null,
+    "sorting": "a",
+    "sort": 0,
+    "color": "#15556b",
+    "flags": {
+      "sf2e-netrunning": {
+        "version": "3.16.0"
+      }
+    },
+    "description": ""
+  },
+  {
+    "_id": "425fe12715fac82b",
+    "name": "01 уровень",
+    "type": "Item",
+    "folder": "33223bdb7eae559f",
+    "sorting": "a",
+    "sort": 1000,
+    "color": "#15556b",
+    "flags": {
+      "sf2e-netrunning": {
+        "version": "3.16.0",
+        "level": 1
+      }
+    },
+    "description": ""
+  },
+  {
+    "_id": "18f5274fe122cf65",
+    "name": "Сыщик",
+    "type": "Item",
+    "folder": null,
+    "sorting": "a",
+    "sort": 2000,
+    "color": "#15556b",
+    "flags": {
+      "sf2e-netrunning": {
+        "version": "3.16.0"
+      }
+    },
+    "description": ""
+  },
+  {
+    "_id": "e01a63d86b0d4cb9",
+    "name": "01 уровень",
+    "type": "Item",
+    "folder": "18f5274fe122cf65",
+    "sorting": "a",
+    "sort": 1000,
+    "color": "#15556b",
+    "flags": {
+      "sf2e-netrunning": {
+        "version": "3.16.0",
+        "level": 1
+      }
+    },
+    "description": ""
+  },
+  {
+    "_id": "9105a1b2a1dba056",
+    "name": "Оперативник",
+    "type": "Item",
+    "folder": null,
+    "sorting": "a",
+    "sort": 4000,
+    "color": "#15556b",
+    "flags": {
+      "sf2e-netrunning": {
+        "version": "3.16.0"
+      }
+    },
+    "description": ""
+  },
+  {
+    "_id": "3264c9b3c759b39f",
+    "name": "01 уровень",
+    "type": "Item",
+    "folder": "9105a1b2a1dba056",
+    "sorting": "a",
+    "sort": 1000,
+    "color": "#15556b",
+    "flags": {
+      "sf2e-netrunning": {
+        "version": "3.16.0",
+        "level": 1
+      }
+    },
+    "description": ""
+  },
+  {
+    "_id": "87ae0e1f8cd1c150",
+    "name": "09 уровень",
+    "type": "Item",
+    "folder": "9105a1b2a1dba056",
+    "sorting": "a",
+    "sort": 9000,
+    "color": "#15556b",
+    "flags": {
+      "sf2e-netrunning": {
+        "version": "3.16.0",
+        "level": 9
+      }
+    },
+    "description": ""
+  },
+  {
+    "_id": "915c08bb99fb7a6b",
+    "name": "Посланник",
+    "type": "Item",
+    "folder": null,
+    "sorting": "a",
+    "sort": 7000,
+    "color": "#15556b",
+    "flags": {
+      "sf2e-netrunning": {
+        "version": "3.16.0"
+      }
+    },
+    "description": ""
+  },
+  {
+    "_id": "e0d999cc064dfee4",
+    "name": "01 уровень",
+    "type": "Item",
+    "folder": "915c08bb99fb7a6b",
+    "sorting": "a",
+    "sort": 1000,
+    "color": "#15556b",
+    "flags": {
+      "sf2e-netrunning": {
+        "version": "3.16.0",
+        "level": 1
+      }
+    },
+    "description": ""
+  }
+]

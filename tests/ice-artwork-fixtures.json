@@ -1,0 +1,2270 @@
+[
+  {
+    "doc": {
+      "_id": "09135e77c9443e8a",
+      "name": "Чёрный ЛЁД: Висп",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-wisp.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 500 €$. <strong>Класс рынка:</strong> Black ICE / боевой.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 3; <strong>роль:</strong> Замедляющий охотник.</p><p><strong>Слоты:</strong> 1; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 3.</p><p><strong>Обнаружение:</strong> +0; <strong>Скорость:</strong> +0; <strong>Атака:</strong> +0; <strong>Защита:</strong> -1.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"0\" data-ice=\"Висп\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"0\" data-ice=\"Висп\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"0\" data-ice=\"Висп\" data-slug=\"black-ice-wisp\" data-defense=\"computers\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"-1\" data-ice=\"Висп\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Висп подавляет скорость реакции подключённого нетраннера и мешает ему действовать в физическом и цифровом пространстве.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Сковывающий импульс</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> один обнаруженный подключённый нетраннер в текущем или доступном соседнем цифровом узле.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Компьютеров</strong> цели.</p><p><strong>Выполнение:</strong> Висп внедряет в нейронный интерфейс задерживающий цикл. По степени успеха примените указанный ментальный урон и состояние Замедлен; если длительность допускает повторную проверку, цель выполняет её в конце своего хода.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> <span class=\"sf2e-net-damage\" data-tier=\"standard\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>стандартный ментальный урон</span>; цель получает <span class=\"sf2e-net-condition\" data-system-condition=\"sf2e\" data-condition=\"slowed\" data-value=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"Применить состояние: Замедлен 1\"><i class=\"fa-solid fa-person-rays\"></i>Замедлен 1</span> на 1 минуту. В конце каждого её хода чистая проверка @Check[flat|dc:11] завершает состояние.</p><p><strong>Успех:</strong> <span class=\"sf2e-net-damage\" data-tier=\"light\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>лёгкий ментальный урон</span>; цель получает <span class=\"sf2e-net-condition\" data-system-condition=\"sf2e\" data-condition=\"slowed\" data-value=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"Применить состояние: Замедлен 1\"><i class=\"fa-solid fa-person-rays\"></i>Замедлен 1</span> до конца своего следующего хода.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет. Чёрный ЛЁД не получает урон Целостности, если конкретная Процедура прямо не говорит иначе.</p></div><div class=\"net-box\"><h2>Особые правила</h2><p>Замедлен является официальным состоянием системы и применяется к выбранному токену через ConditionManager.</p><p><strong>Расчёт:</strong> база личного ЛЬДА равна модификатору Компьютеры владельца; база архитектурного ЛЬДА равна КС архитектуры − 10.</p></div><div class=\"net-box net-lore-source\"><h2>Лоровая основа</h2><p><strong>Канон:</strong> Cyberpunk RED. Официальная Netrunning Deck относит <strong>Висп</strong> к Black ICE <strong>Anti-Personnel</strong>. Название и класс — официальные; процедура и числа в этом модуле являются SF2e-адаптацией.</p><p><strong>Роль:</strong> преследователь, который замедляет и мешает реакции цели.</p><p><strong>Интерпретация модуля:</strong> в NET он проявляется как бледный мерцающий огонёк, вытягивающийся в нити вокруг аватара. Это визуальная адаптация, а не цитата из Cyberpunk RED.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 3,
+          "value": 3
+        },
+        "level": {
+          "value": 3
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 500
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-wisp",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 0,
+            "speed": 0,
+            "attack": 0,
+            "defense": -1,
+            "integrity": 3,
+            "slots": 1,
+            "targetDefense": "computers",
+            "targetDefenseLabel": "Computers DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 1,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 3,
+            "defense": -1
+          },
+          "iceStateDefaults": {
+            "integrityCurrent": 3,
+            "integrityMax": 3
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 500,
+            "marketClass": "Black ICE / боевой",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "lore": {
+            "era": "2040s",
+            "canon": true,
+            "source": "R. Talsorian Games — Cyberpunk RED Netrunning Deck User’s Guide",
+            "officialCategory": "Anti-Personnel"
+          },
+          "integrityCurrent": 3
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-wisp.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-wisp.webp"
+  },
+  {
+    "doc": {
+      "_id": "0d4c66bb96d857f4",
+      "name": "Чёрный ЛЁД: Саблезубый",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-sabertooth.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 10 000 €$. <strong>Класс рынка:</strong> Black ICE / боевой.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 15; <strong>роль:</strong> Охота на скрытые программы.</p><p><strong>Слоты:</strong> 3; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 5.</p><p><strong>Обнаружение:</strong> +2; <strong>Скорость:</strong> +1; <strong>Атака:</strong> +1; <strong>Защита:</strong> -1.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"2\" data-ice=\"Саблезубый\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"1\" data-ice=\"Саблезубый\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"1\" data-ice=\"Саблезубый\" data-slug=\"black-ice-sabertooth\" data-defense=\"program\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"-1\" data-ice=\"Саблезубый\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Саблезубый выслеживает уязвимый код и передаёт владельцу программы болезненную нейронную обратную связь.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Хищный разрыв</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> одна обнаруженная обычная программа или один обнаруженный Чёрный ЛЁД. Скрытую программу можно выбрать только после того, как Саблезубый успешно обнаружил её.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС защиты программы</strong> выбранной программы.</p><p><strong>Выполнение:</strong> Саблезубый находит уязвимый участок кода и разрывает его. Уменьшите Целостность цели на указанное значение; при критическом успехе владелец повреждённой программы также получает ментальную обратную связь.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> программа теряет 4 Целостности, а её владелец получает <span class=\"sf2e-net-damage\" data-tier=\"light\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>лёгкий ментальный урон</span> обратной связи.</p><p><strong>Успех:</strong> программа теряет 3 Целостности.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет. Чёрный ЛЁД не получает урон Целостности, если конкретная Процедура прямо не говорит иначе.</p></div><div class=\"net-box\"><h2>Особые правила</h2><p>Ментальный урон критического успеха получает владелец повреждённой программы, а не сама программа.</p><p><strong>Расчёт:</strong> база личного ЛЬДА равна модификатору Компьютеры владельца; база архитектурного ЛЬДА равна КС архитектуры − 10.</p></div><div class=\"net-box net-lore-source\"><h2>Лоровая основа</h2><p><strong>Канон:</strong> Cyberpunk RED. Официальная Netrunning Deck относит <strong>Саблезубый</strong> к Black ICE <strong>Anti-Program</strong>. Название и класс — официальные; процедура и числа в этом модуле являются SF2e-адаптацией.</p><p><strong>Роль:</strong> охотник за программами, специализирующийся на поиске и преследовании.</p><p><strong>Интерпретация модуля:</strong> в NET он проявляется как низкий кошачий хищник с длинными световыми клыками, выслеживающий сигнатуру программы. Это визуальная адаптация, а не цитата из Cyberpunk RED.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 5,
+          "value": 5
+        },
+        "level": {
+          "value": 15
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 10000
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-sabertooth",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 2,
+            "speed": 1,
+            "attack": 1,
+            "defense": -1,
+            "integrity": 5,
+            "slots": 3,
+            "targetDefense": "program",
+            "targetDefenseLabel": "Program Defense DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 3,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 5,
+            "defense": -1
+          },
+          "iceStateDefaults": {
+            "integrityCurrent": 5,
+            "integrityMax": 5
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 10000,
+            "marketClass": "Black ICE / боевой",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "lore": {
+            "era": "2040s",
+            "canon": true,
+            "source": "R. Talsorian Games — Cyberpunk RED Netrunning Deck User’s Guide",
+            "officialCategory": "Anti-Program"
+          },
+          "integrityCurrent": 5
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-sabertooth.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-sabertooth.webp"
+  },
+  {
+    "doc": {
+      "_id": "3f4a7a32f80d2877",
+      "name": "Чёрный ЛЁД: Аспид",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-asp.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 750 €$. <strong>Класс рынка:</strong> Black ICE / боевой.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 5; <strong>роль:</strong> Отключение обычных программ.</p><p><strong>Слоты:</strong> 2; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 3.</p><p><strong>Обнаружение:</strong> +0; <strong>Скорость:</strong> +1; <strong>Атака:</strong> -1; <strong>Защита:</strong> -1.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"0\" data-ice=\"Аспид\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"1\" data-ice=\"Аспид\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"-1\" data-ice=\"Аспид\" data-slug=\"black-ice-asp\" data-defense=\"owner-computers\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"-1\" data-ice=\"Аспид\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Аспид проникает в активную память кибердеки и атакует случайную обычную программу.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Ядовитое отключение</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> один подключённый нетраннер, у которого установлена хотя бы одна обычная программа. Чёрный ЛЁД не является допустимой целью этой Процедуры.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Компьютеров владельца программы</strong>.</p><p><strong>Выполнение:</strong> Аспид проникает в активную память кибердеки. После успешной атаки случайно определите обычную программу: при успехе она отключается до Перезагрузки, а при критическом успехе уничтожается.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> случайная обычная программа уничтожается. Чёрный ЛЁД целью быть не может.</p><p><strong>Успех:</strong> случайная обычная программа отключается до Перезагрузки. Чёрный ЛЁД целью быть не может.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет. Чёрный ЛЁД не получает урон Целостности, если конкретная Процедура прямо не говорит иначе.</p></div><div class=\"net-box\"><h2>Особые правила</h2><p>Если подходящих обычных программ нет, Процедура не имеет эффекта.</p><p><strong>Расчёт:</strong> база личного ЛЬДА равна модификатору Компьютеры владельца; база архитектурного ЛЬДА равна КС архитектуры − 10.</p></div><div class=\"net-box net-lore-source\"><h2>Лоровая основа</h2><p><strong>Канон:</strong> Cyberpunk RED. Официальная Netrunning Deck относит <strong>Аспид</strong> к Black ICE <strong>Anti-Personnel</strong>. Название и класс — официальные; процедура и числа в этом модуле являются SF2e-адаптацией.</p><p><strong>Роль:</strong> быстрый саботажник, отключающий обычные программы.</p><p><strong>Интерпретация модуля:</strong> в NET он проявляется как цифровая змея, впрыскивающая повреждённый код в активные процессы. Это визуальная адаптация, а не цитата из Cyberpunk RED.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 3,
+          "value": 3
+        },
+        "level": {
+          "value": 5
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 750
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-asp",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 0,
+            "speed": 1,
+            "attack": -1,
+            "defense": -1,
+            "integrity": 3,
+            "slots": 2,
+            "targetDefense": "owner-computers",
+            "targetDefenseLabel": "Computers DC владельца программы",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 2,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 3,
+            "defense": -1
+          },
+          "iceStateDefaults": {
+            "integrityCurrent": 3,
+            "integrityMax": 3
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 750,
+            "marketClass": "Black ICE / боевой",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "lore": {
+            "era": "2040s",
+            "canon": true,
+            "source": "R. Talsorian Games — Cyberpunk RED Netrunning Deck User’s Guide",
+            "officialCategory": "Anti-Personnel"
+          },
+          "integrityCurrent": 3
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-asp.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-asp.webp"
+  },
+  {
+    "doc": {
+      "_id": "4a6e9645b08aa7fd",
+      "name": "Чёрный ЛЁД: Скунс",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-skunk.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 1 000 €$. <strong>Класс рынка:</strong> Black ICE / боевой.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 7; <strong>роль:</strong> Блокировка побега.</p><p><strong>Слоты:</strong> 2; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 2.</p><p><strong>Обнаружение:</strong> -1; <strong>Скорость:</strong> +0; <strong>Атака:</strong> +0; <strong>Защита:</strong> -1.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"-1\" data-ice=\"Скунс\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"0\" data-ice=\"Скунс\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"0\" data-ice=\"Скунс\" data-slug=\"black-ice-skunk\" data-defense=\"computers\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"-1\" data-ice=\"Скунс\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Скунс загрязняет цифровой след цели и мешает ей сбросить преследование.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Помеховая метка</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> один обнаруженный подключённый нетраннер. Каждый Скунс может поддерживать метку только на одной цели одновременно.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Компьютеров</strong> цели.</p><p><strong>Выполнение:</strong> Скунс загрязняет цифровой след цели и делает её предсказуемой для преследователей. Штраф действует, пока этот Скунс активен; метка заканчивается, если Скунс остановлен, уничтожен или выбирает другую цель.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> цель получает –2 обстоятельственный штраф к Ускользнуть, пока Скунс активен.</p><p><strong>Успех:</strong> цель получает –1 обстоятельственный штраф к Ускользнуть, пока Скунс активен.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет. Чёрный ЛЁД не получает урон Целостности, если конкретная Процедура прямо не говорит иначе.</p></div><div class=\"net-box\"><h2>Особые правила</h2><p>Штрафы нескольких Скунсов складываются до максимального значения –3.</p><p><strong>Расчёт:</strong> база личного ЛЬДА равна модификатору Компьютеры владельца; база архитектурного ЛЬДА равна КС архитектуры − 10.</p></div><div class=\"net-box net-lore-source\"><h2>Лоровая основа</h2><p><strong>Канон:</strong> Cyberpunk RED. Официальная Netrunning Deck относит <strong>Скунс</strong> к Black ICE <strong>Anti-Personnel</strong>. Название и класс — официальные; процедура и числа в этом модуле являются SF2e-адаптацией.</p><p><strong>Роль:</strong> контролёр пространства, затрудняющий отход и безопасное отключение.</p><p><strong>Интерпретация модуля:</strong> в NET он проявляется как облако чёрно-зелёного цифрового шума, забивающее пути отхода. Это визуальная адаптация, а не цитата из Cyberpunk RED.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 2,
+          "value": 2
+        },
+        "level": {
+          "value": 7
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 1000
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-skunk",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": -1,
+            "speed": 0,
+            "attack": 0,
+            "defense": -1,
+            "integrity": 2,
+            "slots": 2,
+            "targetDefense": "computers",
+            "targetDefenseLabel": "Computers DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 2,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 2,
+            "defense": -1
+          },
+          "iceStateDefaults": {
+            "integrityCurrent": 2,
+            "integrityMax": 2
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 1000,
+            "marketClass": "Black ICE / боевой",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "lore": {
+            "era": "2040s",
+            "canon": true,
+            "source": "R. Talsorian Games — Cyberpunk RED Netrunning Deck User’s Guide",
+            "officialCategory": "Anti-Personnel"
+          },
+          "integrityCurrent": 2
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-skunk.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-skunk.webp"
+  },
+  {
+    "doc": {
+      "_id": "51e6825a38d72297",
+      "name": "Чёрный ЛЁД: Дракон",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-dragon.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 10 000 €$. <strong>Класс рынка:</strong> Black ICE / боевой.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 15; <strong>роль:</strong> Тяжёлое уничтожение программ.</p><p><strong>Слоты:</strong> 3; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 6.</p><p><strong>Обнаружение:</strong> +1; <strong>Скорость:</strong> +0; <strong>Атака:</strong> +1; <strong>Защита:</strong> +1.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"1\" data-ice=\"Дракон\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"0\" data-ice=\"Дракон\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"1\" data-ice=\"Дракон\" data-slug=\"black-ice-dragon\" data-defense=\"program\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"1\" data-ice=\"Дракон\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Дракон наносит массивные повреждения коду одной обнаруженной программы.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Пламя удаления</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> одна обнаруженная обычная программа или один обнаруженный Чёрный ЛЁД в доступном цифровом узле.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС защиты программы</strong> выбранной программы.</p><p><strong>Выполнение:</strong> Дракон обрушивает на выбранный код массивный поток разрушительных инструкций. Уменьшите Целостность цели на величину, указанную степенью успеха; при Целостности 0 программа уничтожается.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> программа теряет 4 Целостности. При Целостности 0 она уничтожается.</p><p><strong>Успех:</strong> программа теряет 3 Целостности. При Целостности 0 она уничтожается.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет. Чёрный ЛЁД не получает урон Целостности, если конкретная Процедура прямо не говорит иначе.</p></div><div class=\"net-box\"><h2>Особые правила</h2><p>Целью может быть обычная программа или другой Чёрный ЛЁД.</p><p><strong>Расчёт:</strong> база личного ЛЬДА равна модификатору Компьютеры владельца; база архитектурного ЛЬДА равна КС архитектуры − 10.</p></div><div class=\"net-box net-lore-source\"><h2>Лоровая основа</h2><p><strong>Канон:</strong> Cyberpunk RED. Официальная Netrunning Deck относит <strong>Дракон</strong> к Black ICE <strong>Anti-Program</strong>. Название и класс — официальные; процедура и числа в этом модуле являются SF2e-адаптацией.</p><p><strong>Роль:</strong> тяжёлый Anti-Program разрушитель.</p><p><strong>Интерпретация модуля:</strong> в NET он проявляется как бронированный дракон кода, выжигающий целостность программ широкими импульсами. Это визуальная адаптация, а не цитата из Cyberpunk RED.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 6,
+          "value": 6
+        },
+        "level": {
+          "value": 15
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 10000
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-dragon",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 1,
+            "speed": 0,
+            "attack": 1,
+            "defense": 1,
+            "integrity": 6,
+            "slots": 3,
+            "targetDefense": "program",
+            "targetDefenseLabel": "Program Defense DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 3,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 6,
+            "defense": 1
+          },
+          "iceStateDefaults": {
+            "integrityCurrent": 6,
+            "integrityMax": 6
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 10000,
+            "marketClass": "Black ICE / боевой",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "lore": {
+            "era": "2040s",
+            "canon": true,
+            "source": "R. Talsorian Games — Cyberpunk RED Netrunning Deck User’s Guide",
+            "officialCategory": "Anti-Program"
+          },
+          "integrityCurrent": 6
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-dragon.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-dragon.webp"
+  },
+  {
+    "doc": {
+      "_id": "6dd33e83b8aa6f0c",
+      "name": "Чёрный ЛЁД: Ворон",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-raven.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 750 €$. <strong>Класс рынка:</strong> Black ICE / боевой.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 5; <strong>роль:</strong> Разрушитель защитных программ.</p><p><strong>Слоты:</strong> 2; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 3.</p><p><strong>Обнаружение:</strong> +1; <strong>Скорость:</strong> +0; <strong>Атака:</strong> +0; <strong>Защита:</strong> -1.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"1\" data-ice=\"Ворон\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"0\" data-ice=\"Ворон\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"0\" data-ice=\"Ворон\" data-slug=\"black-ice-raven\" data-defense=\"owner-computers\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"-1\" data-ice=\"Ворон\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Ворон находит активную защитную программу цели, срывает её исполнение и причиняет владельцу нейронную обратную связь.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Выклевать защиту</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> один подключённый нетраннер, у которого есть хотя бы одна активная защитная программа. После успешной атаки подходящая программа определяется случайно.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Компьютеров владельца выбранной программы</strong>.</p><p><strong>Выполнение:</strong> Ворон срывает исполнение защитного кода и посылает владельцу нейронную обратную связь. Если активной защитной программы нет, уничтожение или отключение программы не происходит, но ментальный урон всё равно применяется.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> случайная активная защитная программа уничтожается; цель получает <span class=\"sf2e-net-damage\" data-tier=\"standard\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>стандартный ментальный урон</span>.</p><p><strong>Успех:</strong> случайная активная защитная программа отключается; цель получает <span class=\"sf2e-net-damage\" data-tier=\"light\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>лёгкий ментальный урон</span>.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет. Чёрный ЛЁД не получает урон Целостности, если конкретная Процедура прямо не говорит иначе.</p></div><div class=\"net-box\"><h2>Особые правила</h2><p>Если на цели нет активной защитной программы, часть эффекта, отключающая или уничтожающая программу, не применяется; ментальный урон сохраняется.</p><p><strong>Расчёт:</strong> база личного ЛЬДА равна модификатору Компьютеры владельца; база архитектурного ЛЬДА равна КС архитектуры − 10.</p></div><div class=\"net-box net-lore-source\"><h2>Лоровая основа</h2><p><strong>Канон:</strong> Cyberpunk RED. Официальная Netrunning Deck относит <strong>Ворон</strong> к Black ICE <strong>Anti-Personnel</strong>. Название и класс — официальные; процедура и числа в этом модуле являются SF2e-адаптацией.</p><p><strong>Роль:</strong> охотник, давящий защитное программное окружение цели.</p><p><strong>Интерпретация модуля:</strong> в NET он проявляется как чёрная птица из рваных пакетов данных, клюющая активные защитные процессы. Это визуальная адаптация, а не цитата из Cyberpunk RED.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 3,
+          "value": 3
+        },
+        "level": {
+          "value": 5
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 750
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-raven",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 1,
+            "speed": 0,
+            "attack": 0,
+            "defense": -1,
+            "integrity": 3,
+            "slots": 2,
+            "targetDefense": "owner-computers",
+            "targetDefenseLabel": "Computers DC владельца программы",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 2,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 3,
+            "defense": -1
+          },
+          "iceStateDefaults": {
+            "integrityCurrent": 3,
+            "integrityMax": 3
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 750,
+            "marketClass": "Black ICE / боевой",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "lore": {
+            "era": "2040s",
+            "canon": true,
+            "source": "R. Talsorian Games — Cyberpunk RED Netrunning Deck User’s Guide",
+            "officialCategory": "Anti-Personnel"
+          },
+          "integrityCurrent": 3
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-raven.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-raven.webp"
+  },
+  {
+    "doc": {
+      "_id": "7ed9da3633cf05ca",
+      "name": "Чёрный ЛЁД: Скорпион",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-scorpion.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 1 000 €$. <strong>Класс рынка:</strong> Black ICE / боевой.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 7; <strong>роль:</strong> Психосоматическое замедление.</p><p><strong>Слоты:</strong> 2; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 3.</p><p><strong>Обнаружение:</strong> -1; <strong>Скорость:</strong> +1; <strong>Атака:</strong> -1; <strong>Защита:</strong> -1.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"-1\" data-ice=\"Скорпион\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"1\" data-ice=\"Скорпион\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"-1\" data-ice=\"Скорпион\" data-slug=\"black-ice-scorpion\" data-defense=\"computers\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"-1\" data-ice=\"Скорпион\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Скорпион внедряет ложные импульсы движения и ухудшает сетевую реакцию цели.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Нейронное жало</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> один обнаруженный подключённый нетраннер.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Компьютеров</strong> цели.</p><p><strong>Выполнение:</strong> Скорпион внедряет ложные импульсы движения и сбивает расчёт сетевой реакции. Полученный штраф применяется только к сетевой инициативе и проверкам Ускользнуть и не уменьшает физическую Скорость цели.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> цель получает –3 обстоятельственный штраф к сетевой инициативе и Ускользнуть на 1 час.</p><p><strong>Успех:</strong> цель получает –2 обстоятельственный штраф к сетевой инициативе и Ускользнуть на 1 час.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет. Чёрный ЛЁД не получает урон Целостности, если конкретная Процедура прямо не говорит иначе.</p></div><div class=\"net-box\"><h2>Особые правила</h2><p>Штраф действует только на сетевую инициативу и проверки Ускользнуть.</p><p><strong>Расчёт:</strong> база личного ЛЬДА равна модификатору Компьютеры владельца; база архитектурного ЛЬДА равна КС архитектуры − 10.</p></div><div class=\"net-box net-lore-source\"><h2>Лоровая основа</h2><p><strong>Канон:</strong> Cyberpunk RED. Официальная Netrunning Deck относит <strong>Скорпион</strong> к Black ICE <strong>Anti-Personnel</strong>. Название и класс — официальные; процедура и числа в этом модуле являются SF2e-адаптацией.</p><p><strong>Роль:</strong> нейронный хищник, ухудшающий координацию и скорость.</p><p><strong>Интерпретация модуля:</strong> в NET он проявляется как скорпион из красных линий трассировки с жалом, уходящим прямо в нейроинтерфейс. Это визуальная адаптация, а не цитата из Cyberpunk RED.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 3,
+          "value": 3
+        },
+        "level": {
+          "value": 7
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 1000
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-scorpion",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": -1,
+            "speed": 1,
+            "attack": -1,
+            "defense": -1,
+            "integrity": 3,
+            "slots": 2,
+            "targetDefense": "computers",
+            "targetDefenseLabel": "Computers DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 2,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 3,
+            "defense": -1
+          },
+          "iceStateDefaults": {
+            "integrityCurrent": 3,
+            "integrityMax": 3
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 1000,
+            "marketClass": "Black ICE / боевой",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "lore": {
+            "era": "2040s",
+            "canon": true,
+            "source": "R. Talsorian Games — Cyberpunk RED Netrunning Deck User’s Guide",
+            "officialCategory": "Anti-Personnel"
+          },
+          "integrityCurrent": 3
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-scorpion.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-scorpion.webp"
+  },
+  {
+    "doc": {
+      "_id": "919135d91b89ce28",
+      "name": "Чёрный ЛЁД: Лич",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-liche.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 5 000 €$. <strong>Класс рынка:</strong> Black ICE / боевой.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 11; <strong>роль:</strong> Нейронные состояния.</p><p><strong>Слоты:</strong> 3; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 5.</p><p><strong>Обнаружение:</strong> +2; <strong>Скорость:</strong> -1; <strong>Атака:</strong> +1; <strong>Защита:</strong> -1.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"2\" data-ice=\"Лич\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"-1\" data-ice=\"Лич\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"1\" data-ice=\"Лич\" data-slug=\"black-ice-liche\" data-defense=\"will\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"-1\" data-ice=\"Лич\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Лич искажает управление телом и высшие когнитивные функции подключённого существа.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Мёртвый контроль</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> одно обнаруженное подключённое существо, способное получать ментальные эффекты.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Воли</strong> цели.</p><p><strong>Выполнение:</strong> Лич искажает сигналы моторного контроля и высшие когнитивные функции. Примените Неуклюжесть и Одурманен с указанными значениями и длительностью; состояния снимаются штатными средствами SF2e.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> цель получает <span class=\"sf2e-net-condition\" data-system-condition=\"sf2e\" data-condition=\"clumsy\" data-value=\"2\" role=\"button\" tabindex=\"0\" aria-label=\"Применить состояние: Неуклюжесть 2\"><i class=\"fa-solid fa-person-rays\"></i>Неуклюжесть 2</span> и <span class=\"sf2e-net-condition\" data-system-condition=\"sf2e\" data-condition=\"stupefied\" data-value=\"2\" role=\"button\" tabindex=\"0\" aria-label=\"Применить состояние: Одурманен 2\"><i class=\"fa-solid fa-person-rays\"></i>Одурманен 2</span> на 1 минуту.</p><p><strong>Успех:</strong> цель получает <span class=\"sf2e-net-condition\" data-system-condition=\"sf2e\" data-condition=\"clumsy\" data-value=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"Применить состояние: Неуклюжесть 1\"><i class=\"fa-solid fa-person-rays\"></i>Неуклюжесть 1</span> и <span class=\"sf2e-net-condition\" data-system-condition=\"sf2e\" data-condition=\"stupefied\" data-value=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"Применить состояние: Одурманен 1\"><i class=\"fa-solid fa-person-rays\"></i>Одурманен 1</span> на 1 минуту.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет. Чёрный ЛЁД не получает урон Целостности, если конкретная Процедура прямо не говорит иначе.</p></div><div class=\"net-box\"><h2>Особые правила</h2><p>Неуклюжесть и Одурманен применяются как официальные системные состояния SF2e.</p><p><strong>Расчёт:</strong> база личного ЛЬДА равна модификатору Компьютеры владельца; база архитектурного ЛЬДА равна КС архитектуры − 10.</p></div><div class=\"net-box net-lore-source\"><h2>Лоровая основа</h2><p><strong>Канон:</strong> Cyberpunk RED. Официальная Netrunning Deck относит <strong>Лич</strong> к Black ICE <strong>Anti-Personnel</strong>. Название и класс — официальные; процедура и числа в этом модуле являются SF2e-адаптацией.</p><p><strong>Роль:</strong> медленный, но опасный контролёр нейронных состояний.</p><p><strong>Интерпретация модуля:</strong> в NET он проявляется как высокая костлявая фигура, окутанная слоями холодного серого кода. Это визуальная адаптация, а не цитата из Cyberpunk RED.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 5,
+          "value": 5
+        },
+        "level": {
+          "value": 11
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 5000
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-liche",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 2,
+            "speed": -1,
+            "attack": 1,
+            "defense": -1,
+            "integrity": 5,
+            "slots": 3,
+            "targetDefense": "will",
+            "targetDefenseLabel": "Will DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 3,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 5,
+            "defense": -1
+          },
+          "iceStateDefaults": {
+            "integrityCurrent": 5,
+            "integrityMax": 5
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 5000,
+            "marketClass": "Black ICE / боевой",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "lore": {
+            "era": "2040s",
+            "canon": true,
+            "source": "R. Talsorian Games — Cyberpunk RED Netrunning Deck User’s Guide",
+            "officialCategory": "Anti-Personnel"
+          },
+          "integrityCurrent": 5
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-liche.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-liche.webp"
+  },
+  {
+    "doc": {
+      "_id": "a01234760f31d9bd",
+      "name": "Чёрный ЛЁД: Убийца",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-killer.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 2 500 €$. <strong>Класс рынка:</strong> Black ICE / боевой.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 9; <strong>роль:</strong> Быстрая атака программ.</p><p><strong>Слоты:</strong> 2; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 4.</p><p><strong>Обнаружение:</strong> +0; <strong>Скорость:</strong> +2; <strong>Атака:</strong> +1; <strong>Защита:</strong> -1.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"0\" data-ice=\"Убийца\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"2\" data-ice=\"Убийца\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"1\" data-ice=\"Убийца\" data-slug=\"black-ice-killer\" data-defense=\"program\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"-1\" data-ice=\"Убийца\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Убийца специализируется на прямом повреждении Целостности обычных программ и Чёрного ЛЬДА.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Разрыв кода</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> одна обнаруженная обычная программа или один обнаруженный Чёрный ЛЁД в доступном цифровом узле.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС защиты программы</strong> выбранной программы.</p><p><strong>Выполнение:</strong> Убийца наносит прямой ущерб исполняемому коду. Уменьшите Целостность цели на величину, указанную степенью успеха; при Целостности 0 программа уничтожается и прекращает работу.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> программа теряет 3 Целостности. При Целостности 0 она уничтожается.</p><p><strong>Успех:</strong> программа теряет 2 Целостности. При Целостности 0 она уничтожается.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет. Чёрный ЛЁД не получает урон Целостности, если конкретная Процедура прямо не говорит иначе.</p></div><div class=\"net-box\"><h2>Особые правила</h2><p>Целью должна быть обнаруженная программа в доступном цифровом узле.</p><p><strong>Расчёт:</strong> база личного ЛЬДА равна модификатору Компьютеры владельца; база архитектурного ЛЬДА равна КС архитектуры − 10.</p></div><div class=\"net-box net-lore-source\"><h2>Лоровая основа</h2><p><strong>Канон:</strong> Cyberpunk RED. Официальная Netrunning Deck относит <strong>Убийца</strong> к Black ICE <strong>Anti-Program</strong>. Название и класс — официальные; процедура и числа в этом модуле являются SF2e-адаптацией.</p><p><strong>Роль:</strong> агрессивный разрушитель программ.</p><p><strong>Интерпретация модуля:</strong> в NET он проявляется как узкий хищный силуэт, который мгновенно бросается на первый обнаруженный процесс. Это визуальная адаптация, а не цитата из Cyberpunk RED.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 4,
+          "value": 4
+        },
+        "level": {
+          "value": 9
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 2500
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-killer",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 0,
+            "speed": 2,
+            "attack": 1,
+            "defense": -1,
+            "integrity": 4,
+            "slots": 2,
+            "targetDefense": "program",
+            "targetDefenseLabel": "Program Defense DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 2,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 4,
+            "defense": -1
+          },
+          "iceStateDefaults": {
+            "integrityCurrent": 4,
+            "integrityMax": 4
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 2500,
+            "marketClass": "Black ICE / боевой",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "lore": {
+            "era": "2040s",
+            "canon": true,
+            "source": "R. Talsorian Games — Cyberpunk RED Netrunning Deck User’s Guide",
+            "officialCategory": "Anti-Program"
+          },
+          "integrityCurrent": 4
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-killer.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-killer.webp"
+  },
+  {
+    "doc": {
+      "_id": "be8b31d615d084b5",
+      "name": "Чёрный ЛЁД: Кракен",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-kraken.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 10 000 €$. <strong>Класс рынка:</strong> Black ICE / боевой.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 15; <strong>роль:</strong> Удержание подключения.</p><p><strong>Слоты:</strong> 3; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 6.</p><p><strong>Обнаружение:</strong> +1; <strong>Скорость:</strong> -1; <strong>Атака:</strong> +2; <strong>Защита:</strong> +0.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"1\" data-ice=\"Кракен\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"-1\" data-ice=\"Кракен\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"2\" data-ice=\"Кракен\" data-slug=\"black-ice-kraken\" data-defense=\"computers\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"0\" data-ice=\"Кракен\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Кракен фиксирует цифровой след цели и блокирует перемещение и безопасный выход.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Цифровой захват</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> один обнаруженный подключённый нетраннер.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Компьютеров</strong> цели.</p><p><strong>Выполнение:</strong> Кракен фиксирует цифровой след и блокирует маршруты выхода. По степени успеха примените тяжёлый ментальный урон и запрет цифрового перемещения и безопасного отключения на указанное число раундов.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> <span class=\"sf2e-net-damage\" data-tier=\"heavy\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>тяжёлый ментальный урон</span>; цель не может использовать цифровое перемещение или безопасно отключиться 3 раунда. В конце каждого хода @Check[flat|dc:11] завершает эффект.</p><p><strong>Успех:</strong> <span class=\"sf2e-net-damage\" data-tier=\"heavy\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>тяжёлый ментальный урон</span>; цель не может использовать цифровое перемещение или безопасно отключиться 2 раунда. В конце каждого хода @Check[flat|dc:11] завершает эффект.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет. Чёрный ЛЁД не получает урон Целостности, если конкретная Процедура прямо не говорит иначе.</p></div><div class=\"net-box\"><h2>Особые правила</h2><p>Принудительное отключение остаётся возможным, но считается небезопасным.</p><p><strong>Расчёт:</strong> база личного ЛЬДА равна модификатору Компьютеры владельца; база архитектурного ЛЬДА равна КС архитектуры − 10.</p></div><div class=\"net-box net-lore-source\"><h2>Лоровая основа</h2><p><strong>Канон:</strong> Cyberpunk RED. Официальная Netrunning Deck относит <strong>Кракен</strong> к Black ICE <strong>Anti-Personnel</strong>. Название и класс — официальные; процедура и числа в этом модуле являются SF2e-адаптацией.</p><p><strong>Роль:</strong> удерживающий хищник, не позволяющий цели легко покинуть сеть.</p><p><strong>Интерпретация модуля:</strong> в NET он проявляется как масса цифровых щупалец, хватающих аватар и точки маршрута одновременно. Это визуальная адаптация, а не цитата из Cyberpunk RED.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 6,
+          "value": 6
+        },
+        "level": {
+          "value": 15
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 10000
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-kraken",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 1,
+            "speed": -1,
+            "attack": 2,
+            "defense": 0,
+            "integrity": 6,
+            "slots": 3,
+            "targetDefense": "computers",
+            "targetDefenseLabel": "Computers DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 3,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 6,
+            "defense": 0
+          },
+          "iceStateDefaults": {
+            "integrityCurrent": 6,
+            "integrityMax": 6
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 10000,
+            "marketClass": "Black ICE / боевой",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "lore": {
+            "era": "2040s",
+            "canon": true,
+            "source": "R. Talsorian Games — Cyberpunk RED Netrunning Deck User’s Guide",
+            "officialCategory": "Anti-Personnel"
+          },
+          "integrityCurrent": 6
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-kraken.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-kraken.webp"
+  },
+  {
+    "doc": {
+      "_id": "dc79a946a361aac0",
+      "name": "Чёрный ЛЁД: Великан",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-giant.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 10 000 €$. <strong>Класс рынка:</strong> Black ICE / боевой.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 15; <strong>роль:</strong> Принудительное отключение.</p><p><strong>Слоты:</strong> 3; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 5.</p><p><strong>Обнаружение:</strong> -1; <strong>Скорость:</strong> -1; <strong>Атака:</strong> +0; <strong>Защита:</strong> +2.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"-1\" data-ice=\"Великан\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"-1\" data-ice=\"Великан\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"0\" data-ice=\"Великан\" data-slug=\"black-ice-giant\" data-defense=\"computers\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"2\" data-ice=\"Великан\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Великан перегружает соединение и выбрасывает нетраннера из архитектуры.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Сокрушительный выброс</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> один обнаруженный подключённый нетраннер.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Компьютеров</strong> цели.</p><p><strong>Выполнение:</strong> Великан перегружает соединение и насильно выбрасывает цель из архитектуры. При успехе примените тяжёлый ментальный урон и последствия небезопасного отключения; на критическом успехе до двух ранее встреченных программ Чёрного ЛЬДА могут немедленно выполнить свои Процедуры.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> двойной <span class=\"sf2e-net-damage\" data-tier=\"heavy\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>тяжёлый ментальный урон</span>; цель небезопасно отключается, после чего до двух других встреченных ею программ Чёрного ЛЬДА немедленно выполняют Процедуру.</p><p><strong>Успех:</strong> <span class=\"sf2e-net-damage\" data-tier=\"heavy\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>тяжёлый ментальный урон</span>; цель небезопасно отключается.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет. Чёрный ЛЁД не получает урон Целостности, если конкретная Процедура прямо не говорит иначе.</p></div><div class=\"net-box\"><h2>Особые правила</h2><p>Примените полные последствия небезопасного отключения из журнала Нетраннинга.</p><p><strong>Расчёт:</strong> база личного ЛЬДА равна модификатору Компьютеры владельца; база архитектурного ЛЬДА равна КС архитектуры − 10.</p></div><div class=\"net-box net-lore-source\"><h2>Лоровая основа</h2><p><strong>Канон:</strong> Cyberpunk RED. Официальная Netrunning Deck относит <strong>Великан</strong> к Black ICE <strong>Anti-Personnel</strong>. Название и класс — официальные; процедура и числа в этом модуле являются SF2e-адаптацией.</p><p><strong>Роль:</strong> тяжёлый антиперсональный блокировщик, способный сорвать соединение.</p><p><strong>Интерпретация модуля:</strong> в NET он проявляется как огромная фигура из плит данных, перекрывающая целый проход архитектуры. Это визуальная адаптация, а не цитата из Cyberpunk RED.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 5,
+          "value": 5
+        },
+        "level": {
+          "value": 15
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 10000
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-giant",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": -1,
+            "speed": -1,
+            "attack": 0,
+            "defense": 2,
+            "integrity": 5,
+            "slots": 3,
+            "targetDefense": "computers",
+            "targetDefenseLabel": "Computers DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 3,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 5,
+            "defense": 2
+          },
+          "iceStateDefaults": {
+            "integrityCurrent": 5,
+            "integrityMax": 5
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 10000,
+            "marketClass": "Black ICE / боевой",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "lore": {
+            "era": "2040s",
+            "canon": true,
+            "source": "R. Talsorian Games — Cyberpunk RED Netrunning Deck User’s Guide",
+            "officialCategory": "Anti-Personnel"
+          },
+          "integrityCurrent": 5
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-giant.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-giant.webp"
+  },
+  {
+    "doc": {
+      "_id": "fb1bdede4a8c46f6",
+      "name": "Чёрный ЛЁД: Адская Гончая",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-hellhound.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 2 500 €$. <strong>Класс рынка:</strong> Black ICE / боевой.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 9; <strong>роль:</strong> Нейронное возгорание.</p><p><strong>Слоты:</strong> 2; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 4.</p><p><strong>Обнаружение:</strong> +1; <strong>Скорость:</strong> +1; <strong>Атака:</strong> +1; <strong>Защита:</strong> -1.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"1\" data-ice=\"Адская Гончая\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"1\" data-ice=\"Адская Гончая\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"1\" data-ice=\"Адская Гончая\" data-slug=\"black-ice-hellhound\" data-defense=\"fortitude\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"-1\" data-ice=\"Адская Гончая\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Адская Гончая причиняет тяжёлую нейронную боль и вызывает физическое возгорание подключённого оборудования.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Адский ожог</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> один обнаруженный подключённый нетраннер с действующим нейронным интерфейсом или имплантами.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Стойкости</strong> цели.</p><p><strong>Выполнение:</strong> Адская Гончая перегружает импланты и вызывает нейронную боль, переходящую в реальное возгорание оборудования. Примените ментальный урон и продолжительный огненный урон согласно степени успеха.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> двойной <span class=\"sf2e-net-damage\" data-tier=\"standard\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>стандартный ментальный урон</span> и <span class=\"sf2e-net-damage\" data-formula=\"2d6\" data-damage-type=\"fire\" data-persistent=\"true\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>2d6 продолжительного огненного урона</span>.</p><p><strong>Успех:</strong> <span class=\"sf2e-net-damage\" data-tier=\"standard\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>стандартный ментальный урон</span> и <span class=\"sf2e-net-damage\" data-formula=\"1d6\" data-damage-type=\"fire\" data-persistent=\"true\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>1d6 продолжительного огненного урона</span>.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет. Чёрный ЛЁД не получает урон Целостности, если конкретная Процедура прямо не говорит иначе.</p></div><div class=\"net-box\"><h2>Особые правила</h2><p>Продолжительный огненный урон применяется штатным механизмом продолжительный урон SF2e.</p><p><strong>Расчёт:</strong> база личного ЛЬДА равна модификатору Компьютеры владельца; база архитектурного ЛЬДА равна КС архитектуры − 10.</p></div><div class=\"net-box net-lore-source\"><h2>Лоровая основа</h2><p><strong>Канон:</strong> Cyberpunk RED. Официальная Netrunning Deck относит <strong>Адская Гончая</strong> к Black ICE <strong>Anti-Personnel</strong>. Название и класс — официальные; процедура и числа в этом модуле являются SF2e-адаптацией.</p><p><strong>Роль:</strong> антиперсональный охотник, вызывающий тяжёлый нейронный перегруз.</p><p><strong>Интерпретация модуля:</strong> в NET он проявляется как пылающая киберпсина, оставляющая огненный след в виртуальном пространстве. Это визуальная адаптация, а не цитата из Cyberpunk RED.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 4,
+          "value": 4
+        },
+        "level": {
+          "value": 9
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 2500
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-hellhound",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 1,
+            "speed": 1,
+            "attack": 1,
+            "defense": -1,
+            "integrity": 4,
+            "slots": 2,
+            "targetDefense": "fortitude",
+            "targetDefenseLabel": "Fortitude DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 2,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 4,
+            "defense": -1
+          },
+          "iceStateDefaults": {
+            "integrityCurrent": 4,
+            "integrityMax": 4
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 2500,
+            "marketClass": "Black ICE / боевой",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "lore": {
+            "era": "2040s",
+            "canon": true,
+            "source": "R. Talsorian Games — Cyberpunk RED Netrunning Deck User’s Guide",
+            "officialCategory": "Anti-Personnel"
+          },
+          "integrityCurrent": 4
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-hellhound.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-hellhound.webp"
+  },
+  {
+    "doc": {
+      "_id": "262c9c21a49bd627",
+      "name": "Чёрный ЛЁД: Охотник прокси",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-proxy-hunter.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 10 000 €$. <strong>Класс рынка:</strong> Black ICE / адаптация 2070-х.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 13; <strong>роль:</strong> Трассировщик, который идёт по цепочке камер, узлов и промежуточных устройств к настоящему источнику соединения.</p><p><strong>Слоты:</strong> 3; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 5.</p><p><strong>Обнаружение:</strong> +3; <strong>Скорость:</strong> +2; <strong>Атака:</strong> +1; <strong>Защита:</strong> +0.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"3\" data-ice=\"Охотник прокси\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"2\" data-ice=\"Охотник прокси\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"1\" data-ice=\"Охотник прокси\" data-slug=\"black-ice-proxy-hunter\" data-defense=\"computers\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"0\" data-ice=\"Охотник прокси\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Трассировщик, который идёт по цепочке камер, узлов и промежуточных устройств к настоящему источнику соединения. Этот профиль предназначен для поздней эпохи и более опасных архитектур.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Обратный маршрут</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> одна обнаруженная подходящая цель в текущем или доступном соседнем цифровом узле.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Компьютеров</strong>.</p><p><strong>Выполнение:</strong> примените эффект выбранной Процедуры согласно степени успеха ниже; все состояния и урон относятся к указанной цели.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> цель становится <span class=\"sf2e-net-condition\" data-condition=\"off-guard\" data-value=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"Применить состояние: Застигнут врасплох\"><i class=\"fa-solid fa-person-rays\"></i>Застигнут врасплох</span> для цифровых атак до конца следующего хода и не получает бонусов от прокси-маршрутизации на этот срок.</p><p><strong>Успех:</strong> до конца следующего хода первая цифровая атака по цели получает +2 обстоятельственный бонус.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет; Чёрный ЛЁД не получает урон Целостности, если процедура прямо не говорит иначе.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 5,
+          "value": 5
+        },
+        "level": {
+          "value": 13
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 10000
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-proxy-hunter",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 3,
+            "speed": 2,
+            "attack": 1,
+            "defense": 0,
+            "integrity": 5,
+            "slots": 3,
+            "targetDefense": "computers",
+            "targetDefenseLabel": "Computers DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 3,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 5,
+            "defense": 0
+          },
+          "lore": {
+            "era": "2070s",
+            "canon": false,
+            "adaptation": true,
+            "basis": "CD PROJEKT RED — Patch 1.5: официальный патчноут прямо использует термин connection proxy для камеры, через которую идёт quickhack."
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 10000,
+            "marketClass": "Black ICE / адаптация 2070-х",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "integrityCurrent": 5
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-proxy-hunter.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-proxy-hunter.webp"
+  },
+  {
+    "doc": {
+      "_id": "4bd7901c42966109",
+      "name": "Чёрный ЛЁД: Пиявка памяти",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-memory-leech.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 10 000 €$. <strong>Класс рынка:</strong> Black ICE / адаптация 2070-х.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 14; <strong>роль:</strong> Ресурсный паразит, забивающий рабочую память деки мусорными процессами.</p><p><strong>Слоты:</strong> 3; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 6.</p><p><strong>Обнаружение:</strong> +1; <strong>Скорость:</strong> +1; <strong>Атака:</strong> +2; <strong>Защита:</strong> +1.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"1\" data-ice=\"Пиявка памяти\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"1\" data-ice=\"Пиявка памяти\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"2\" data-ice=\"Пиявка памяти\" data-slug=\"black-ice-memory-leech\" data-defense=\"computers\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"1\" data-ice=\"Пиявка памяти\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Ресурсный паразит, забивающий рабочую память деки мусорными процессами. Этот профиль предназначен для поздней эпохи и более опасных архитектур.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Утечка памяти</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> одна обнаруженная подходящая цель в текущем или доступном соседнем цифровом узле.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Компьютеров</strong>.</p><p><strong>Выполнение:</strong> примените эффект выбранной Процедуры согласно степени успеха ниже; все состояния и урон относятся к указанной цели.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> цель получает <span class=\"sf2e-net-resource\" data-resource=\"overheat\" data-delta=\"2\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-microchip\"></i>Перегрев +2</span> и <span class=\"sf2e-net-condition\" data-condition=\"slowed\" data-value=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"Применить состояние: Замедлен 1\"><i class=\"fa-solid fa-person-rays\"></i>Замедлен 1</span> до конца следующего хода.</p><p><strong>Успех:</strong> цель получает <span class=\"sf2e-net-resource\" data-resource=\"overheat\" data-delta=\"1\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-microchip\"></i>Перегрев +1</span>.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет; Чёрный ЛЁД не получает урон Целостности, если процедура прямо не говорит иначе.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 6,
+          "value": 6
+        },
+        "level": {
+          "value": 14
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 10000
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-memory-leech",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 1,
+            "speed": 1,
+            "attack": 2,
+            "defense": 1,
+            "integrity": 6,
+            "slots": 3,
+            "targetDefense": "computers",
+            "targetDefenseLabel": "Computers DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 3,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 6,
+            "defense": 1
+          },
+          "lore": {
+            "era": "2070s",
+            "canon": false,
+            "adaptation": true,
+            "basis": "CD PROJEKT RED — Cyberpunk 2077 Update 2.0 и CD PROJEKT RED — Update 2.1: RAM — официальный ограничивающий ресурс нетраннинга, а RAM Upgrade/Reallocator меняют его восстановление."
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 10000,
+            "marketClass": "Black ICE / адаптация 2070-х",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "integrityCurrent": 6
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-memory-leech.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-memory-leech.webp"
+  },
+  {
+    "doc": {
+      "_id": "5646677c98453054",
+      "name": "Чёрный ЛЁД: Разрушитель очереди",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-queue-breaker.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 10 000 €$. <strong>Класс рынка:</strong> Black ICE / адаптация 2070-х.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 15; <strong>роль:</strong> Контрхакерский ICE, который ломает подготовленные последовательности быстрых взломов.</p><p><strong>Слоты:</strong> 3; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 6.</p><p><strong>Обнаружение:</strong> +2; <strong>Скорость:</strong> +2; <strong>Атака:</strong> +1; <strong>Защита:</strong> +1.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"2\" data-ice=\"Разрушитель очереди\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"2\" data-ice=\"Разрушитель очереди\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"1\" data-ice=\"Разрушитель очереди\" data-slug=\"black-ice-queue-breaker\" data-defense=\"computers\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"1\" data-ice=\"Разрушитель очереди\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Контрхакерский ICE, который ломает подготовленные последовательности быстрых взломов. Этот профиль предназначен для поздней эпохи и более опасных архитектур.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Сброс очереди</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> одна обнаруженная подходящая цель в текущем или доступном соседнем цифровом узле.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Компьютеров</strong>.</p><p><strong>Выполнение:</strong> примените эффект выбранной Процедуры согласно степени успеха ниже; все состояния и урон относятся к указанной цели.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> цель теряет все подготовленные бонусы и метки очереди/комбинаций до конца своего следующего хода и получает <span class=\"sf2e-net-condition\" data-condition=\"stupefied\" data-value=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"Применить состояние: Одурманен 1\"><i class=\"fa-solid fa-person-rays\"></i>Одурманен 1</span>.</p><p><strong>Успех:</strong> до конца следующего хода цели её следующий быстрый скрипт не может получать бонус от предыдущего скрипта или очереди.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет; Чёрный ЛЁД не получает урон Целостности, если процедура прямо не говорит иначе.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 6,
+          "value": 6
+        },
+        "level": {
+          "value": 15
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 10000
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-queue-breaker",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 2,
+            "speed": 2,
+            "attack": 1,
+            "defense": 1,
+            "integrity": 6,
+            "slots": 3,
+            "targetDefense": "computers",
+            "targetDefenseLabel": "Computers DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 3,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 6,
+            "defense": 1
+          },
+          "lore": {
+            "era": "2070s",
+            "canon": false,
+            "adaptation": true,
+            "basis": "CD PROJEKT RED — Cyberpunk 2077 Update 2.0: очередь нескольких quickhack на одной цели является официальной механикой 2.0."
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 10000,
+            "marketClass": "Black ICE / адаптация 2070-х",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "integrityCurrent": 6
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-queue-breaker.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-queue-breaker.webp"
+  },
+  {
+    "doc": {
+      "_id": "afb7f43f238b4acc",
+      "name": "Чёрный ЛЁД: Гончая Форсажа",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-overclock-hound.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 18 000 €$. <strong>Класс рынка:</strong> Black ICE / адаптация 2070-х.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 17; <strong>роль:</strong> Хищник, который распознаёт перегруженную деку и усиливает атаку по нестабильному контуру.</p><p><strong>Слоты:</strong> 4; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 6.</p><p><strong>Обнаружение:</strong> +2; <strong>Скорость:</strong> +3; <strong>Атака:</strong> +2; <strong>Защита:</strong> +1.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"2\" data-ice=\"Гончая Форсажа\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"3\" data-ice=\"Гончая Форсажа\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"2\" data-ice=\"Гончая Форсажа\" data-slug=\"black-ice-overclock-hound\" data-defense=\"fortitude\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"1\" data-ice=\"Гончая Форсажа\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Хищник, который распознаёт перегруженную деку и усиливает атаку по нестабильному контуру. Этот профиль предназначен для поздней эпохи и более опасных архитектур.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Охота на перегрев</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> одна обнаруженная подходящая цель в текущем или доступном соседнем цифровом узле.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Стойкости</strong>.</p><p><strong>Выполнение:</strong> примените эффект выбранной Процедуры согласно степени успеха ниже; все состояния и урон относятся к указанной цели.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> цель получает двойной <span class=\"sf2e-net-damage\" data-tier=\"standard\" data-damage-type=\"electricity\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>стандартный электрический урон</span> и <span class=\"sf2e-net-resource\" data-resource=\"overheat\" data-delta=\"2\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-microchip\"></i>Перегрев +2</span>.</p><p><strong>Успех:</strong> цель получает <span class=\"sf2e-net-damage\" data-tier=\"standard\" data-damage-type=\"electricity\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>стандартный электрический урон</span> и <span class=\"sf2e-net-resource\" data-resource=\"overheat\" data-delta=\"1\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-microchip\"></i>Перегрев +1</span>.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет; Чёрный ЛЁД не получает урон Целостности, если процедура прямо не говорит иначе.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 6,
+          "value": 6
+        },
+        "level": {
+          "value": 17
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 18000
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-overclock-hound",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 2,
+            "speed": 3,
+            "attack": 2,
+            "defense": 1,
+            "integrity": 6,
+            "slots": 4,
+            "targetDefense": "fortitude",
+            "targetDefenseLabel": "Fortitude DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 4,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 6,
+            "defense": 1
+          },
+          "lore": {
+            "era": "2070s",
+            "canon": false,
+            "adaptation": true,
+            "basis": "CD PROJEKT RED — Cyberpunk 2077 Update 2.0: Overclock официально позволяет нетраннеру выходить за обычный предел RAM; этот ICE — контрмера, созданная как адаптация модуля."
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 18000,
+            "marketClass": "Black ICE / адаптация 2070-х",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "integrityCurrent": 6
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-overclock-hound.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-overclock-hound.webp"
+  },
+  {
+    "doc": {
+      "_id": "cf0098b3115e4b88",
+      "name": "Чёрный ЛЁД: Искажатель Чёрного заслона",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-blackwall-harrower.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 30 000 €$. <strong>Класс рынка:</strong> Black ICE / адаптация 2070-х.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 20; <strong>роль:</strong> Предельная антиперсональная угроза, имитирующая контакт с запрещённым автономным кодом за Blackwall.</p><p><strong>Слоты:</strong> 4; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 8.</p><p><strong>Обнаружение:</strong> +3; <strong>Скорость:</strong> +1; <strong>Атака:</strong> +3; <strong>Защита:</strong> +2.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"3\" data-ice=\"Искажатель Чёрного заслона\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"1\" data-ice=\"Искажатель Чёрного заслона\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"3\" data-ice=\"Искажатель Чёрного заслона\" data-slug=\"black-ice-blackwall-harrower\" data-defense=\"will\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"2\" data-ice=\"Искажатель Чёрного заслона\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Предельная антиперсональная угроза, имитирующая контакт с запрещённым автономным кодом за Blackwall. Этот профиль предназначен для поздней эпохи и более опасных архитектур.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Искажение личности</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> одна обнаруженная подходящая цель в текущем или доступном соседнем цифровом узле.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Воли</strong>.</p><p><strong>Выполнение:</strong> примените эффект выбранной Процедуры согласно степени успеха ниже; все состояния и урон относятся к указанной цели.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> цель получает двойной <span class=\"sf2e-net-damage\" data-tier=\"heavy\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>тяжёлый ментальный урон</span>, <span class=\"sf2e-net-condition\" data-condition=\"stunned\" data-value=\"2\" role=\"button\" tabindex=\"0\" aria-label=\"Применить состояние: Ошеломлён 2\"><i class=\"fa-solid fa-person-rays\"></i>Ошеломлён 2</span> и <span class=\"sf2e-net-resource\" data-resource=\"overheat\" data-delta=\"2\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-microchip\"></i>Перегрев +2</span>.</p><p><strong>Успех:</strong> цель получает <span class=\"sf2e-net-damage\" data-tier=\"heavy\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>тяжёлый ментальный урон</span> и <span class=\"sf2e-net-condition\" data-condition=\"stunned\" data-value=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"Применить состояние: Ошеломлён 1\"><i class=\"fa-solid fa-person-rays\"></i>Ошеломлён 1</span>.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет; Чёрный ЛЁД не получает урон Целостности, если процедура прямо не говорит иначе.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 8,
+          "value": 8
+        },
+        "level": {
+          "value": 20
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 30000
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-blackwall-harrower",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 3,
+            "speed": 1,
+            "attack": 3,
+            "defense": 2,
+            "integrity": 8,
+            "slots": 4,
+            "targetDefense": "will",
+            "targetDefenseLabel": "Will DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 4,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 8,
+            "defense": 2
+          },
+          "lore": {
+            "era": "2070s",
+            "canon": false,
+            "adaptation": true,
+            "basis": "CD PROJEKT RED — Update 2.1: Blackwall — официальный элемент мира 2077; этот Black ICE не канонический предмет, а высокоуровневая игровая адаптация."
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 30000,
+            "marketClass": "Black ICE / адаптация 2070-х",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "integrityCurrent": 8
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-blackwall-harrower.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-blackwall-harrower.webp"
+  },
+  {
+    "doc": {
+      "_id": "d306f59dff364d9c",
+      "name": "Чёрный ЛЁД: RABID-Рой",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-rabid-swarm.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 15 000 €$. <strong>Класс рынка:</strong> Black ICE / адаптация 2070-х.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 16; <strong>роль:</strong> Рой самокопирующихся фрагментов, перегружающий сразу код и нейроинтерфейс.</p><p><strong>Слоты:</strong> 4; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 6.</p><p><strong>Обнаружение:</strong> +2; <strong>Скорость:</strong> +1; <strong>Атака:</strong> +2; <strong>Защита:</strong> +1.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"2\" data-ice=\"RABID-Рой\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"1\" data-ice=\"RABID-Рой\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"2\" data-ice=\"RABID-Рой\" data-slug=\"black-ice-rabid-swarm\" data-defense=\"computers\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"1\" data-ice=\"RABID-Рой\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Рой самокопирующихся фрагментов, перегружающий сразу код и нейроинтерфейс. Этот профиль предназначен для поздней эпохи и более опасных архитектур.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Репликационный шторм</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> одна обнаруженная подходящая цель в текущем или доступном соседнем цифровом узле.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Компьютеров</strong>.</p><p><strong>Выполнение:</strong> примените эффект выбранной Процедуры согласно степени успеха ниже; все состояния и урон относятся к указанной цели.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> цель получает <span class=\"sf2e-net-damage\" data-tier=\"standard\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>стандартный ментальный урон</span> и <span class=\"sf2e-net-resource\" data-resource=\"overheat\" data-delta=\"2\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-microchip\"></i>Перегрев +2</span>.</p><p><strong>Успех:</strong> цель получает <span class=\"sf2e-net-damage\" data-tier=\"light\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>лёгкий ментальный урон</span> и <span class=\"sf2e-net-resource\" data-resource=\"overheat\" data-delta=\"1\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-microchip\"></i>Перегрев +1</span>.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет; Чёрный ЛЁД не получает урон Целостности, если процедура прямо не говорит иначе.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 6,
+          "value": 6
+        },
+        "level": {
+          "value": 16
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 15000
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-rabid-swarm",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 2,
+            "speed": 1,
+            "attack": 2,
+            "defense": 1,
+            "integrity": 6,
+            "slots": 4,
+            "targetDefense": "computers",
+            "targetDefenseLabel": "Computers DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 4,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 6,
+            "defense": 1
+          },
+          "lore": {
+            "era": "2070s",
+            "canon": false,
+            "adaptation": true,
+            "basis": "R. Talsorian Games — Kitbashing: Netrunning: официальные RABIDS самореплицируются и делают Старый NET крайне опасным."
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 15000,
+            "marketClass": "Black ICE / адаптация 2070-х",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "integrityCurrent": 6
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-rabid-swarm.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-rabid-swarm.webp"
+  },
+  {
+    "doc": {
+      "_id": "db899dbe4495bd14",
+      "name": "Чёрный ЛЁД: Страж Чёрного заслона",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-blackwall-sentinel.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 20 000 €$. <strong>Класс рынка:</strong> Black ICE / адаптация 2070-х.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 18; <strong>роль:</strong> Изолятор автономного кода и нарушителей, построенный вокруг образа границы Blackwall.</p><p><strong>Слоты:</strong> 4; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 7.</p><p><strong>Обнаружение:</strong> +2; <strong>Скорость:</strong> +0; <strong>Атака:</strong> +2; <strong>Защита:</strong> +2.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"2\" data-ice=\"Страж Чёрного заслона\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"0\" data-ice=\"Страж Чёрного заслона\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"2\" data-ice=\"Страж Чёрного заслона\" data-slug=\"black-ice-blackwall-sentinel\" data-defense=\"will\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"2\" data-ice=\"Страж Чёрного заслона\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Изолятор автономного кода и нарушителей, построенный вокруг образа границы Blackwall. Этот профиль предназначен для поздней эпохи и более опасных архитектур.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Красная граница</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> одна обнаруженная подходящая цель в текущем или доступном соседнем цифровом узле.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС Воли</strong>.</p><p><strong>Выполнение:</strong> примените эффект выбранной Процедуры согласно степени успеха ниже; все состояния и урон относятся к указанной цели.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> цель получает двойной <span class=\"sf2e-net-damage\" data-tier=\"standard\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>стандартный ментальный урон</span> и <span class=\"sf2e-net-condition\" data-condition=\"stupefied\" data-value=\"2\" role=\"button\" tabindex=\"0\" aria-label=\"Применить состояние: Одурманен 2\"><i class=\"fa-solid fa-person-rays\"></i>Одурманен 2</span> до конца следующего хода.</p><p><strong>Успех:</strong> цель получает <span class=\"sf2e-net-damage\" data-tier=\"standard\" data-damage-type=\"mental\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-burst\"></i>стандартный ментальный урон</span> и <span class=\"sf2e-net-condition\" data-condition=\"stupefied\" data-value=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"Применить состояние: Одурманен 1\"><i class=\"fa-solid fa-person-rays\"></i>Одурманен 1</span> до конца следующего хода.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет; Чёрный ЛЁД не получает урон Целостности, если процедура прямо не говорит иначе.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 7,
+          "value": 7
+        },
+        "level": {
+          "value": 18
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 20000
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-blackwall-sentinel",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 2,
+            "speed": 0,
+            "attack": 2,
+            "defense": 2,
+            "integrity": 7,
+            "slots": 4,
+            "targetDefense": "will",
+            "targetDefenseLabel": "Will DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 4,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 7,
+            "defense": 2
+          },
+          "lore": {
+            "era": "2070s",
+            "canon": false,
+            "adaptation": true,
+            "basis": "CD PROJEKT RED — Update 2.1: Blackwall официально присутствует в Cyberpunk 2077 и Phantom Liberty; конкретный профиль Стража — адаптация."
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 20000,
+            "marketClass": "Black ICE / адаптация 2070-х",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "integrityCurrent": 7
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-blackwall-sentinel.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-blackwall-sentinel.webp"
+  },
+  {
+    "doc": {
+      "_id": "fdb2217fa80ba367",
+      "name": "Чёрный ЛЁД: RABID-Семя",
+      "type": "equipment",
+      "img": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-rabid-seed.webp",
+      "system": {
+        "baseItem": null,
+        "bulk": {
+          "value": 0
+        },
+        "containerId": null,
+        "description": {
+          "value": "<div class=\"net-box net-economy-meta\"><p><strong>Рыночная цена:</strong> 5 000 €$. <strong>Класс рынка:</strong> Black ICE / адаптация 2070-х.</p></div><div class=\"net-box net-ice-profile\"><p><strong>Уровень:</strong> 11; <strong>роль:</strong> Самореплицирующийся заражающий охотник.</p><p><strong>Слоты:</strong> 3; <strong>активный поток:</strong> 1; <strong>Целостность:</strong> 5.</p><p><strong>Обнаружение:</strong> +1; <strong>Скорость:</strong> +1; <strong>Атака:</strong> +1; <strong>Защита:</strong> +0.</p><p><span class=\"sf2e-net-ice-roll\" data-mode=\"detection\" data-mod=\"1\" data-ice=\"RABID-Семя\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-eye\"></i>Бросок Обнаружения</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"speed\" data-mod=\"1\" data-ice=\"RABID-Семя\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-bolt\"></i>Инициатива/Скорость</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"attack\" data-mod=\"1\" data-ice=\"RABID-Семя\" data-slug=\"black-ice-rabid-seed\" data-defense=\"program\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-crosshairs\"></i>Бросок Атаки</span> · <span class=\"sf2e-net-ice-roll\" data-mode=\"defense\" data-mod=\"0\" data-ice=\"RABID-Семя\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-shield-halved\"></i>Показать КС Защиты</span></p></div><div class=\"net-box\"><h2>Описание</h2><p>Самореплицирующийся заражающий охотник. Этот профиль предназначен для поздней эпохи и более опасных архитектур.</p></div><div class=\"net-box net-ice-procedure\"><h2>Процедура — Посев</h2><p><strong>Использование:</strong> не чаще одного раза за раунд для каждой активной копии.</p><p><strong>Цель:</strong> одна обнаруженная подходящая цель в текущем или доступном соседнем цифровом узле.</p><p><strong>Атака:</strong> совершите атаку программы против <strong>КС защиты программы</strong>.</p><p><strong>Выполнение:</strong> примените эффект выбранной Процедуры согласно степени успеха ниже; все состояния и урон относятся к указанной цели.</p></div><hr><div class=\"net-builder-results\"><h2>Степени успеха</h2><p><strong>Критический успех:</strong> выбранная обычная программа теряет 3 Целостности; если она уничтожена, владелец получает <span class=\"sf2e-net-resource\" data-resource=\"overheat\" data-delta=\"1\" role=\"button\" tabindex=\"0\"><i class=\"fa-solid fa-microchip\"></i>Перегрев +1</span>.</p><p><strong>Успех:</strong> выбранная обычная программа теряет 2 Целостности.</p><p><strong>Провал:</strong> эффекта нет.</p><p><strong>Критический провал:</strong> эффекта нет; Чёрный ЛЁД не получает урон Целостности, если процедура прямо не говорит иначе.</p></div>"
+        },
+        "equipped": {
+          "carryType": "worn",
+          "handsHeld": 0,
+          "inSlot": false
+        },
+        "hardness": 0,
+        "hp": {
+          "max": 5,
+          "value": 5
+        },
+        "level": {
+          "value": 11
+        },
+        "material": {
+          "grade": null,
+          "type": null
+        },
+        "price": {
+          "value": {
+            "sp": 5000
+          }
+        },
+        "publication": {
+          "license": "ORC",
+          "remaster": true,
+          "title": "Нетраннинг для Starfinder 2e (homebrew)"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+          "rarity": "uncommon",
+          "value": [
+            "attack",
+            "concentrate",
+            "tech"
+          ]
+        },
+        "usage": {
+          "value": "carried"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "sf2e-netrunning": {
+          "slug": "black-ice-rabid-seed",
+          "category": "blackIce",
+          "version": "3.15.42",
+          "compendium": true,
+          "iceProfile": {
+            "detection": 1,
+            "speed": 1,
+            "attack": 1,
+            "defense": 0,
+            "integrity": 5,
+            "slots": 3,
+            "targetDefense": "program",
+            "targetDefenseLabel": "Program Defense DC",
+            "actions": 1,
+            "launchActions": 2,
+            "frequency": "каждая активная копия — одна Процедура за раунд"
+          },
+          "software": {
+            "itemClass": "blackIce",
+            "slotCost": 3,
+            "threadCost": 1,
+            "actions": 1,
+            "frequency": "каждая активная копия — одна Процедура за раунд",
+            "integrity": 5,
+            "defense": 0
+          },
+          "lore": {
+            "era": "2070s",
+            "canon": false,
+            "adaptation": true,
+            "basis": "R. Talsorian Games — Kitbashing: Netrunning: RABIDS официально описаны как самореплицирующиеся атакующие программы, превратившие Старый NET в минное поле."
+          },
+          "economy": {
+            "currency": "eddies",
+            "symbol": "€$",
+            "priceEddies": 5000,
+            "marketClass": "Black ICE / адаптация 2070-х",
+            "source": "Экономика Найт-Сити v2.1"
+          },
+          "integrityCurrent": 5
+        }
+      }
+    },
+    "newIcon": "modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-rabid-seed.webp",
+    "originalActorImage": "modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-rabid-seed.webp"
+  }
+]

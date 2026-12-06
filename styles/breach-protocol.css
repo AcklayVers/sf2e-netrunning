@@ -1,0 +1,1087 @@
+:root {
+  --netbreach-lime: #b7ff2a;
+  --netbreach-lime-soft: rgba(183, 255, 42, 0.16);
+  --netbreach-cyan: #35e8ff;
+  --netbreach-red: #ff3158;
+  --netbreach-bg: #07090e;
+  --netbreach-panel: rgba(10, 13, 20, 0.94);
+  --netbreach-line: rgba(183, 255, 42, 0.42);
+  --netbreach-text: #d9e5bf;
+  --netbreach-muted: #78826f;
+}
+
+.netbreach-overlay,
+.netbreach-overlay * {
+  box-sizing: border-box;
+}
+
+.netbreach-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  padding: 2.2vh 2.2vw;
+  overflow: auto;
+  color: var(--netbreach-text);
+  font-family: "Rajdhani", "Roboto Condensed", "Arial Narrow", sans-serif;
+  background:
+    radial-gradient(circle at 75% 18%, rgba(183, 255, 42, 0.07), transparent 33%),
+    radial-gradient(circle at 20% 80%, rgba(53, 232, 255, 0.05), transparent 28%),
+    rgba(2, 3, 7, 0.96);
+  isolation: isolate;
+}
+
+.netbreach-overlay::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(183, 255, 42, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(183, 255, 42, 0.018) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+}
+
+.netbreach-noise {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.14;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgba(255, 255, 255, 0.035) 3px,
+    transparent 4px
+  );
+  animation: netbreach-scan 8s linear infinite;
+}
+
+@keyframes netbreach-scan {
+  0% { transform: translateY(-8px); }
+  100% { transform: translateY(8px); }
+}
+
+.netbreach-frame {
+  position: relative;
+  width: min(1480px, 96vw);
+  min-height: min(880px, 94vh);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: linear-gradient(145deg, rgba(18, 22, 29, 0.98), rgba(4, 6, 11, 0.98));
+  border: 1px solid var(--netbreach-line);
+  box-shadow:
+    0 0 0 2px rgba(183, 255, 42, 0.045),
+    0 0 60px rgba(0, 0, 0, 0.86),
+    inset 0 0 55px rgba(183, 255, 42, 0.025);
+  clip-path: polygon(0 18px, 18px 0, calc(100% - 80px) 0, calc(100% - 64px) 16px, 100% 16px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 74px 100%, 58px calc(100% - 16px), 0 calc(100% - 16px));
+}
+
+.netbreach-frame::before,
+.netbreach-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--netbreach-lime);
+  box-shadow: 0 0 14px rgba(183, 255, 42, 0.45);
+}
+
+.netbreach-frame::before {
+  top: 0;
+  left: 16%;
+  width: 30%;
+  height: 4px;
+}
+
+.netbreach-frame::after {
+  right: 0;
+  bottom: 22%;
+  width: 4px;
+  height: 18%;
+}
+
+.netbreach-corners::before,
+.netbreach-corners::after {
+  content: "";
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  pointer-events: none;
+}
+
+.netbreach-corners::before {
+  top: 12px;
+  left: 12px;
+  border-top: 2px solid var(--netbreach-lime);
+  border-left: 2px solid var(--netbreach-lime);
+}
+
+.netbreach-corners::after {
+  right: 12px;
+  bottom: 12px;
+  border-right: 2px solid var(--netbreach-lime);
+  border-bottom: 2px solid var(--netbreach-lime);
+}
+
+.netbreach-header,
+.netbreach-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  border-color: var(--netbreach-line);
+  background: rgba(7, 9, 14, 0.86);
+}
+
+.netbreach-header {
+  min-height: 78px;
+  padding: 12px 22px 12px 28px;
+  gap: 24px;
+  border-bottom: 1px solid var(--netbreach-line);
+}
+
+.netbreach-footer {
+  min-height: 34px;
+  justify-content: space-between;
+  padding: 7px 28px;
+  border-top: 1px solid rgba(183, 255, 42, 0.18);
+  color: var(--netbreach-muted);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+
+.netbreach-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 260px;
+}
+
+.netbreach-brand-mark,
+.netbreach-offer-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 34px;
+  border: 1px solid var(--netbreach-lime);
+  color: var(--netbreach-lime);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  box-shadow: inset 0 0 15px rgba(183, 255, 42, 0.08);
+}
+
+.netbreach-brand strong {
+  display: block;
+  color: var(--netbreach-lime);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+}
+
+.netbreach-brand small {
+  display: block;
+  margin-top: 2px;
+  color: var(--netbreach-muted);
+  font-size: 9px;
+  letter-spacing: 0.28em;
+}
+
+.netbreach-operator {
+  margin-left: auto;
+  padding-right: 12px;
+  text-align: right;
+}
+
+.netbreach-operator span {
+  display: block;
+  color: var(--netbreach-muted);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.netbreach-operator strong {
+  display: block;
+  max-width: 300px;
+  overflow: hidden;
+  color: var(--netbreach-cyan);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.netbreach-icon-button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(183, 255, 42, 0.38);
+  border-radius: 0;
+  color: var(--netbreach-lime);
+  background: transparent;
+  font: 300 25px/1 sans-serif;
+  cursor: pointer;
+}
+
+.netbreach-icon-button:hover {
+  color: #090b10;
+  background: var(--netbreach-lime);
+  box-shadow: 0 0 18px rgba(183, 255, 42, 0.35);
+}
+
+.netbreach-content {
+  min-height: 0;
+  padding: clamp(18px, 2.4vw, 36px);
+  overflow: auto;
+}
+
+.netbreach-setup {
+  min-height: 690px;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(360px, 1.15fr);
+  gap: clamp(28px, 5vw, 86px);
+  align-items: center;
+  padding: 5vh 6vw;
+}
+
+.netbreach-setup-copy {
+  position: relative;
+  padding: 32px 0 32px 28px;
+  border-left: 2px solid var(--netbreach-lime);
+}
+
+.netbreach-setup-copy::before,
+.netbreach-setup-copy::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--netbreach-lime);
+  background: var(--netbreach-bg);
+  transform: rotate(45deg);
+}
+
+.netbreach-setup-copy::before { top: 0; }
+.netbreach-setup-copy::after { bottom: 0; }
+
+.netbreach-kicker {
+  color: var(--netbreach-lime);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+}
+
+.netbreach-setup-copy h1,
+.netbreach-result h1 {
+  margin: 10px 0 24px;
+  color: #edf7d8;
+  font-size: clamp(42px, 6vw, 88px);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  text-shadow: 0 0 34px rgba(183, 255, 42, 0.12);
+}
+
+.netbreach-setup-copy p {
+  max-width: 600px;
+  margin: 10px 0;
+  color: #9da690;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.netbreach-remote-tag {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 9px 12px;
+  border: 1px solid rgba(53, 232, 255, 0.35);
+  color: var(--netbreach-cyan);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.netbreach-setup-panel {
+  position: relative;
+  display: grid;
+  gap: 28px;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--netbreach-line);
+  background:
+    linear-gradient(90deg, transparent 0 96%, rgba(183, 255, 42, 0.08) 96%),
+    rgba(9, 12, 18, 0.88);
+  box-shadow: inset 0 0 45px rgba(183, 255, 42, 0.025);
+}
+
+.netbreach-setup-panel::before {
+  content: "CONFIG // 0x7A";
+  position: absolute;
+  top: -9px;
+  right: 22px;
+  padding: 0 8px;
+  color: var(--netbreach-lime);
+  background: var(--netbreach-bg);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.netbreach-setup-panel label > span {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--netbreach-lime);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.netbreach-setup-panel select,
+.netbreach-send-row select {
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+  border: 1px solid rgba(183, 255, 42, 0.35);
+  border-radius: 0;
+  color: #dce8c5;
+  background: #0c1016;
+  font: 700 13px/1 "Rajdhani", sans-serif;
+  letter-spacing: 0.06em;
+}
+
+.netbreach-range-row {
+  display: grid;
+  grid-template-columns: 1fr 108px;
+  gap: 16px;
+  align-items: center;
+}
+
+.netbreach-range-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--netbreach-lime);
+}
+
+.netbreach-range-row output {
+  padding: 9px 10px;
+  border: 1px solid rgba(183, 255, 42, 0.2);
+  color: var(--netbreach-cyan);
+  text-align: center;
+  font-size: 12px;
+}
+
+.netbreach-setup-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.netbreach-send-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.netbreach-primary-button,
+.netbreach-secondary-button,
+.netbreach-offer button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 0;
+  font: 800 11px/1 "Rajdhani", sans-serif;
+  letter-spacing: 0.13em;
+  cursor: pointer;
+  transition: 120ms ease;
+}
+
+.netbreach-primary-button {
+  border: 1px solid var(--netbreach-lime);
+  color: #0a0c10;
+  background: var(--netbreach-lime);
+  box-shadow: 0 0 18px rgba(183, 255, 42, 0.13);
+}
+
+.netbreach-primary-button:hover:not(:disabled) {
+  filter: brightness(1.12);
+  box-shadow: 0 0 24px rgba(183, 255, 42, 0.32);
+}
+
+.netbreach-primary-button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.netbreach-secondary-button {
+  border: 1px solid rgba(183, 255, 42, 0.38);
+  color: var(--netbreach-lime);
+  background: transparent;
+}
+
+.netbreach-secondary-button:hover:not(:disabled) {
+  border-color: var(--netbreach-cyan);
+  color: var(--netbreach-cyan);
+  background: rgba(53, 232, 255, 0.05);
+}
+
+.netbreach-game {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 680px;
+  gap: 18px;
+}
+
+.netbreach-statusbar {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 0.65fr;
+  min-height: 92px;
+  border: 1px solid var(--netbreach-line);
+  background: rgba(6, 9, 14, 0.86);
+}
+
+.netbreach-time-block,
+.netbreach-buffer-block,
+.netbreach-axis-block {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 15px 22px;
+}
+
+.netbreach-time-block,
+.netbreach-buffer-block {
+  border-right: 1px solid rgba(183, 255, 42, 0.22);
+}
+
+.netbreach-statusbar span {
+  color: var(--netbreach-muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.netbreach-time-block strong {
+  color: var(--netbreach-lime);
+  font: 800 25px/1 "Roboto Mono", monospace;
+  letter-spacing: 0.08em;
+}
+
+.netbreach-time-track {
+  height: 4px;
+  overflow: hidden;
+  background: rgba(183, 255, 42, 0.08);
+}
+
+.netbreach-time-track i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--netbreach-lime);
+  box-shadow: 0 0 10px rgba(183, 255, 42, 0.5);
+  transition: width 100ms linear;
+}
+
+.netbreach-buffer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(28px, 1fr));
+  gap: 5px;
+}
+
+.netbreach-buffer i {
+  min-width: 28px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(183, 255, 42, 0.18);
+  color: rgba(183, 255, 42, 0.28);
+  background: rgba(0, 0, 0, 0.22);
+  font: 800 13px/1 "Roboto Mono", monospace;
+  font-style: normal;
+}
+
+.netbreach-buffer i.filled {
+  border-color: var(--netbreach-lime);
+  color: var(--netbreach-lime);
+  background: rgba(183, 255, 42, 0.08);
+  box-shadow: inset 0 0 12px rgba(183, 255, 42, 0.06);
+  animation: netbreach-pop 140ms ease-out;
+}
+
+@keyframes netbreach-pop {
+  from { transform: scale(0.72); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.netbreach-axis-block strong {
+  color: var(--netbreach-cyan);
+  font: 800 13px/1 "Roboto Mono", monospace;
+}
+
+.netbreach-main-grid {
+  display: grid;
+  grid-template-columns: minmax(470px, 0.95fr) minmax(420px, 1.05fr);
+  gap: 18px;
+  min-height: 0;
+}
+
+.netbreach-matrix-panel,
+.netbreach-target-panel {
+  display: grid;
+  min-height: 0;
+  border: 1px solid var(--netbreach-line);
+  background: var(--netbreach-panel);
+  box-shadow: inset 0 0 40px rgba(183, 255, 42, 0.025);
+}
+
+.netbreach-matrix-panel {
+  grid-template-rows: auto 1fr auto;
+}
+
+.netbreach-target-panel {
+  grid-template-rows: auto 1fr auto;
+}
+
+.netbreach-panel-heading {
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 0 16px;
+  border-bottom: 1px solid rgba(183, 255, 42, 0.28);
+  color: #0b0d12;
+  background: var(--netbreach-lime);
+}
+
+.netbreach-panel-heading span {
+  font-size: 18px;
+}
+
+.netbreach-panel-heading strong {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.netbreach-panel-heading em {
+  font: 800 10px/1 "Roboto Mono", monospace;
+  font-style: normal;
+}
+
+.netbreach-matrix {
+  display: grid;
+  grid-template-columns: repeat(var(--matrix-size), minmax(54px, 1fr));
+  grid-auto-rows: minmax(58px, 1fr);
+  gap: 5px;
+  align-content: stretch;
+  padding: clamp(14px, 2vw, 25px);
+}
+
+.netbreach-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  min-height: 58px;
+  padding: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(183, 255, 42, 0.12);
+  border-radius: 0;
+  color: rgba(214, 228, 190, 0.22);
+  background: rgba(2, 4, 8, 0.52);
+  cursor: pointer;
+  transition: 100ms ease;
+}
+
+.netbreach-cell::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid transparent;
+  pointer-events: none;
+}
+
+.netbreach-cell span {
+  font: 900 clamp(15px, 1.5vw, 21px)/1 "Roboto Mono", monospace;
+}
+
+.netbreach-cell small {
+  color: currentColor;
+  font: 500 7px/1 "Roboto Mono", monospace;
+  opacity: 0.55;
+}
+
+.netbreach-cell.is-active {
+  border-color: rgba(183, 255, 42, 0.58);
+  color: var(--netbreach-lime);
+  background: rgba(183, 255, 42, 0.065);
+  box-shadow: inset 0 0 18px rgba(183, 255, 42, 0.05);
+}
+
+.netbreach-cell.is-active::before {
+  border-color: rgba(183, 255, 42, 0.16);
+}
+
+.netbreach-cell.is-active:hover {
+  color: #0b0e12;
+  background: var(--netbreach-lime);
+  box-shadow: 0 0 18px rgba(183, 255, 42, 0.24);
+}
+
+.netbreach-cell.is-locked {
+  cursor: not-allowed;
+}
+
+.netbreach-cell.is-used {
+  border-color: rgba(53, 232, 255, 0.28);
+  color: rgba(53, 232, 255, 0.42);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 6px, rgba(53, 232, 255, 0.025) 6px 8px),
+    rgba(3, 8, 11, 0.65);
+  text-decoration: line-through;
+}
+
+.netbreach-legend {
+  display: flex;
+  gap: 18px;
+  padding: 10px 16px 14px;
+  color: var(--netbreach-muted);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.netbreach-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.netbreach-legend i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+}
+
+.netbreach-legend .available { color: var(--netbreach-lime); }
+.netbreach-legend .locked { color: #4b5148; }
+.netbreach-legend .used { color: var(--netbreach-cyan); }
+
+.netbreach-targets {
+  min-height: 0;
+  overflow: auto;
+  padding: 14px;
+}
+
+.netbreach-target {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  min-height: 112px;
+  padding: 15px;
+  border-bottom: 1px solid rgba(183, 255, 42, 0.16);
+  background: linear-gradient(90deg, rgba(183, 255, 42, 0.025), transparent 45%);
+}
+
+.netbreach-target:last-child {
+  border-bottom: 0;
+}
+
+.netbreach-target-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--netbreach-lime);
+  color: var(--netbreach-lime);
+  transform: rotate(45deg);
+}
+
+.netbreach-target-icon::first-letter {
+  transform: rotate(-45deg);
+}
+
+.netbreach-target-copy {
+  min-width: 0;
+}
+
+.netbreach-target-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-bottom: 9px;
+}
+
+.netbreach-target-meta span {
+  color: var(--netbreach-muted);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.netbreach-target-meta b {
+  color: #dfeccb;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.netbreach-sequence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.netbreach-sequence i {
+  min-width: 38px;
+  padding: 7px 8px;
+  border: 1px solid rgba(183, 255, 42, 0.22);
+  color: var(--netbreach-lime);
+  background: rgba(183, 255, 42, 0.03);
+  text-align: center;
+  font: 800 12px/1 "Roboto Mono", monospace;
+  font-style: normal;
+  transition: 120ms ease;
+}
+
+.netbreach-sequence i.is-matched {
+  border-color: var(--netbreach-cyan);
+  color: var(--netbreach-cyan);
+  background: rgba(53, 232, 255, 0.07);
+  box-shadow: inset 0 0 12px rgba(53, 232, 255, 0.05);
+}
+
+.netbreach-target-copy > small {
+  color: var(--netbreach-muted);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.netbreach-target-status {
+  color: #586052;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+.netbreach-target.is-complete {
+  background: linear-gradient(90deg, rgba(183, 255, 42, 0.11), transparent 68%);
+}
+
+.netbreach-target.is-complete .netbreach-target-icon {
+  color: #0b0d12;
+  background: var(--netbreach-lime);
+  box-shadow: 0 0 18px rgba(183, 255, 42, 0.3);
+}
+
+.netbreach-target.is-complete .netbreach-target-status {
+  color: var(--netbreach-lime);
+}
+
+.netbreach-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 14px;
+  border-top: 1px solid rgba(183, 255, 42, 0.16);
+}
+
+.netbreach-critical .netbreach-time-block strong,
+.netbreach-critical .netbreach-time-track i {
+  color: var(--netbreach-red);
+  background: var(--netbreach-red);
+  box-shadow: 0 0 14px rgba(255, 49, 88, 0.5);
+  animation: netbreach-alert 0.7s steps(2, end) infinite;
+}
+
+.netbreach-critical .netbreach-frame {
+  border-color: rgba(255, 49, 88, 0.55);
+}
+
+@keyframes netbreach-alert {
+  50% { opacity: 0.45; }
+}
+
+.netbreach-result {
+  position: relative;
+  min-height: 680px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.netbreach-result::before {
+  content: "";
+  position: absolute;
+  inset: 8% 14%;
+  z-index: -1;
+  border: 1px solid rgba(183, 255, 42, 0.15);
+  background: radial-gradient(circle, rgba(183, 255, 42, 0.05), transparent 62%);
+  clip-path: polygon(10% 0, 90% 0, 100% 12%, 100% 88%, 90% 100%, 10% 100%, 0 88%, 0 12%);
+}
+
+.netbreach-result.is-failure::before {
+  border-color: rgba(255, 49, 88, 0.22);
+  background: radial-gradient(circle, rgba(255, 49, 88, 0.055), transparent 62%);
+}
+
+.netbreach-result-glyph {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  margin-bottom: 24px;
+  border: 2px solid var(--netbreach-lime);
+  color: var(--netbreach-lime);
+  font-size: 50px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 28px rgba(183, 255, 42, 0.16);
+}
+
+.netbreach-result.is-failure .netbreach-result-glyph {
+  border-color: var(--netbreach-red);
+  color: var(--netbreach-red);
+  box-shadow: 0 0 28px rgba(255, 49, 88, 0.16);
+}
+
+.netbreach-result h1 {
+  margin-bottom: 34px;
+  font-size: clamp(36px, 5vw, 70px);
+}
+
+.netbreach-result.is-failure h1 {
+  color: #ffd5dd;
+}
+
+.netbreach-result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(130px, 1fr));
+  width: min(720px, 90%);
+  border: 1px solid rgba(183, 255, 42, 0.22);
+}
+
+.netbreach-result-stats div {
+  padding: 16px;
+  border-right: 1px solid rgba(183, 255, 42, 0.16);
+}
+
+.netbreach-result-stats div:last-child {
+  border-right: 0;
+}
+
+.netbreach-result-stats span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--netbreach-muted);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+}
+
+.netbreach-result-stats strong {
+  color: var(--netbreach-cyan);
+  font: 800 16px/1 "Roboto Mono", monospace;
+}
+
+.netbreach-result-targets {
+  width: min(720px, 90%);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.netbreach-result-targets div {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 4px 8px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid rgba(183, 255, 42, 0.12);
+  text-align: left;
+}
+
+.netbreach-result-targets div.done { color: var(--netbreach-lime); }
+.netbreach-result-targets div.missed { color: #555d51; }
+.netbreach-result-targets small { grid-column: 2; color: var(--netbreach-muted); }
+
+.netbreach-result-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: min(520px, 80%);
+  margin-top: 26px;
+}
+
+.netbreach-perfect {
+  margin-top: 18px;
+  color: var(--netbreach-lime);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  animation: netbreach-alert 1s steps(2, end) infinite;
+}
+
+.netbreach-offer {
+  position: fixed;
+  right: 24px;
+  bottom: 90px;
+  z-index: 100001;
+  width: min(560px, calc(100vw - 48px));
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--netbreach-lime);
+  color: var(--netbreach-text);
+  background: rgba(5, 8, 12, 0.98);
+  box-shadow: 0 0 36px rgba(0, 0, 0, 0.7), 0 0 18px rgba(183, 255, 42, 0.12);
+  font-family: "Rajdhani", sans-serif;
+  animation: netbreach-slide-in 260ms ease-out;
+}
+
+@keyframes netbreach-slide-in {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.netbreach-offer small {
+  display: block;
+  color: var(--netbreach-muted);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+
+.netbreach-offer strong {
+  display: block;
+  color: var(--netbreach-cyan);
+  font-size: 13px;
+}
+
+.netbreach-offer button {
+  min-height: 36px;
+  border: 1px solid rgba(183, 255, 42, 0.38);
+  color: var(--netbreach-lime);
+  background: transparent;
+}
+
+.netbreach-offer button:first-of-type {
+  color: #090b10;
+  background: var(--netbreach-lime);
+}
+
+.netbreach-chat-card {
+  border: 1px solid rgba(183, 255, 42, 0.45);
+  color: #dce8c5;
+  background: #090c11;
+  font-family: "Rajdhani", sans-serif;
+}
+
+.netbreach-chat-card.failure {
+  border-color: rgba(255, 49, 88, 0.55);
+}
+
+.netbreach-chat-card header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(183, 255, 42, 0.09);
+}
+
+.netbreach-chat-card.failure header {
+  background: rgba(255, 49, 88, 0.08);
+}
+
+.netbreach-chat-card header img {
+  width: 38px;
+  height: 38px;
+  border: 0;
+}
+
+.netbreach-chat-card header small,
+.netbreach-chat-card header strong {
+  display: block;
+}
+
+.netbreach-chat-card header small {
+  color: #7f8974;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+}
+
+.netbreach-chat-card header strong {
+  color: var(--netbreach-lime);
+  font-size: 14px;
+}
+
+.netbreach-chat-card.failure header strong {
+  color: var(--netbreach-red);
+}
+
+.netbreach-chat-card p {
+  padding: 8px 12px 0;
+}
+
+.netbreach-chat-card ul {
+  margin: 8px 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.netbreach-chat-card li {
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  gap: 7px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(183, 255, 42, 0.1);
+}
+
+.netbreach-chat-card li.done { color: var(--netbreach-lime); }
+.netbreach-chat-card li.missed { color: #5d6558; }
+.netbreach-chat-card li em { font: 700 10px/1 "Roboto Mono", monospace; font-style: normal; }
+
+.netbreach-chat-card footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  color: #7f8974;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 9px;
+}
+
+@media (max-width: 1050px) {
+  .netbreach-frame { width: 98vw; min-height: 96vh; }
+  .netbreach-main-grid { grid-template-columns: 1fr; }
+  .netbreach-game { min-height: auto; }
+  .netbreach-statusbar { grid-template-columns: 1fr 1fr; }
+  .netbreach-axis-block { grid-column: 1 / -1; border-top: 1px solid rgba(183, 255, 42, 0.22); }
+  .netbreach-setup { grid-template-columns: 1fr; padding: 30px; }
+}
+
+@media (max-width: 700px) {
+  .netbreach-overlay { padding: 0; }
+  .netbreach-frame { width: 100vw; min-height: 100vh; clip-path: none; }
+  .netbreach-header { padding: 10px 12px; }
+  .netbreach-brand { min-width: 0; }
+  .netbreach-brand small, .netbreach-operator span { display: none; }
+  .netbreach-content { padding: 10px; }
+  .netbreach-setup { padding: 20px 8px; }
+  .netbreach-statusbar { grid-template-columns: 1fr; }
+  .netbreach-time-block, .netbreach-buffer-block { border-right: 0; border-bottom: 1px solid rgba(183, 255, 42, 0.22); }
+  .netbreach-axis-block { grid-column: auto; }
+  .netbreach-buffer { grid-template-columns: repeat(5, 1fr); }
+  .netbreach-main-grid { grid-template-columns: 1fr; }
+  .netbreach-matrix { grid-template-columns: repeat(var(--matrix-size), minmax(38px, 1fr)); gap: 3px; padding: 8px; }
+  .netbreach-cell { min-height: 48px; padding: 3px; }
+  .netbreach-cell span { font-size: 14px; }
+  .netbreach-cell small { display: none; }
+  .netbreach-target { grid-template-columns: 32px 1fr; }
+  .netbreach-target-status { grid-column: 2; }
+  .netbreach-result-stats { grid-template-columns: 1fr; }
+  .netbreach-result-stats div { border-right: 0; border-bottom: 1px solid rgba(183, 255, 42, 0.16); }
+  .netbreach-result-targets { grid-template-columns: 1fr; }
+  .netbreach-offer { right: 8px; bottom: 70px; width: calc(100vw - 16px); grid-template-columns: auto 1fr; }
+  .netbreach-offer button { width: 100%; }
+}
