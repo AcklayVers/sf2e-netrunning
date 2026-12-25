@@ -1,3 +1,6 @@
+import { createRunner, distance, select as runnerSelect } from './runner-engine.mjs';
+import { consoleHtml, bindConsole } from './runner-console.mjs';
+import * as rules from './runner-rules.mjs';
 import {
   builderTypeSupportsDegreeResults,
   computeInterfaceScaleMetrics,
@@ -40,7 +43,7 @@ import {
 } from './netrunning-actions.mjs';
 
 const MODULE_ID = "sf2e-netrunning";
-const VERSION = "3.16.2";
+const VERSION = "3.17.0";
 const BLACK_ICE_ACTOR_ARTWORK = Object.freeze({"black-ice-asp":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-asp.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-asp.webp"},"black-ice-blackwall-harrower":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-blackwall-harrower.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-blackwall-harrower.webp"},"black-ice-blackwall-sentinel":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-blackwall-sentinel.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-blackwall-sentinel.webp"},"black-ice-dragon":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-dragon.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-dragon.webp"},"black-ice-giant":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-giant.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-giant.webp"},"black-ice-hellhound":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-hellhound.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-hellhound.webp"},"black-ice-killer":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-killer.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-killer.webp"},"black-ice-kraken":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-kraken.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-kraken.webp"},"black-ice-liche":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-liche.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-liche.webp"},"black-ice-memory-leech":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-memory-leech.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-memory-leech.webp"},"black-ice-overclock-hound":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-overclock-hound.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-overclock-hound.webp"},"black-ice-proxy-hunter":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-proxy-hunter.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-proxy-hunter.webp"},"black-ice-queue-breaker":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-queue-breaker.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-queue-breaker.webp"},"black-ice-rabid-seed":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-rabid-seed.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-rabid-seed.webp"},"black-ice-rabid-swarm":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-rabid-swarm.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-rabid-swarm.webp"},"black-ice-raven":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-raven.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-raven.webp"},"black-ice-sabertooth":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-sabertooth.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-sabertooth.webp"},"black-ice-scorpion":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-scorpion.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-scorpion.webp"},"black-ice-skunk":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-skunk.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-skunk.webp"},"black-ice-wisp":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-wisp.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-wisp.webp"}});
 const ACTOR_MIGRATION_VERSION = "3.15.42";
 const VIRTUAL_QUICKHACK_MIGRATION = "3.15.44";
@@ -349,6 +352,7 @@ Hooks.once("init", () => {
     default: "{}",
   });
   game.modules.get(MODULE_ID).api = {
+    runner,
     openRulesJournal,
     openQuickReferenceJournal,
     openArchetypeJournal,
@@ -434,8 +438,8 @@ Hooks.on("createItem", async (item) => {
     }, 0);
     return;
   }
-  if (moduleCategory(item) !== "feats") return;
-  if (!Object.prototype.hasOwnProperty.call(QUICKHACK_GRANTS_BY_FEAT, moduleSlug(item))) return;
+  const capability=canonicalNetrunnerCapability(item);
+  if(!Object.hasOwn(QUICKHACK_GRANTS_BY_FEAT,capability))return;
   await ensureGrantedQuickhacks(actor, { notify: true });
 });
 
@@ -741,10 +745,22 @@ export async function rollDamage({
 } = {}) {
   actor ??= actorFromContext();
   const damageMultiplier = Math.max(1, Math.trunc(Number(multiplier) || 1));
-  const resolved = formula || `${damageDice(actorLevel(actor), tier)}d6`;
+  let resolved = formula || `${damageDice(actorLevel(actor), tier)}d6`;
   const category = moduleCategory(sourceItem);
   const kind = damageKind ?? (category === 'quickhacks' ? 'quickhack' : moduleSlug(sourceItem) === 'network-attack' ? 'network-attack' : category);
-  const roundKey = game.combat?.started ? `${game.combat.id}:${Number(game.combat.round ?? 0)}` : null;
+  if(typeof runner!=="undefined" && runner.scriptDamage(actor,sourceItem,kind,type,persistent,attackCompatible) && await runner.synapse(actor)){
+    resolved=`(${resolved} + 2d6)`;flavor+=" · Синаптическая перегрузка";
+  }
+  if(typeof runner!=="undefined" && targetActor && !persistent){
+    const self=targetActor===actor && !attackCompatible;
+    const armor=runner.active(targetActor).some(id=>moduleSlug(targetActor.items?.get?.(id))==="program-armor");
+    const reduction=rules.resistance(targetActor,type,{feedback:self,armor});
+    if(reduction){
+      resolved=`(${resolved} - ${reduction/damageMultiplier})`;
+      flavor+=" · сопротивление "+reduction;
+    }
+  }
+  const roundKey = typeof runner!=="undefined" ? runner.clock(actor).round : game.combat?.started ? `${game.combat.id}:${Number(game.combat.round ?? 0)}` : null;
   return withPrecisionBudget(actor, {
     targetActor, targetOptions, kind, persistent, attackCompatible,
     targetCount: targetAmbiguous ? 2 : targetActor ? 1 : 0, roundKey, strategic, sceneId: globalThis.canvas?.scene?.id ?? null,
@@ -1282,6 +1298,7 @@ const ACTION_ROLL_META = new Map([
 ]);
 
 const NET_TABS = [
+  ["combat", "Боевой режим"],
   ["deck", "Кибердека"],
   ["actions", "Основные действия"],
   ["presets", "Пресеты"],
@@ -1293,6 +1310,7 @@ const NET_TABS = [
 ];
 
 const NET_TAB_ICONS = Object.freeze({
+  combat: "fa-crosshairs",
   deck: "fa-laptop-code",
   actions: "fa-bolt",
   presets: "fa-layer-group",
@@ -1491,7 +1509,8 @@ function softwareData(document) {
 }
 
 function iceProfile(document) {
-  return fu.deepClone(document?.getFlag?.(FLAG, "iceProfile") ?? document?.flags?.[FLAG]?.iceProfile ?? {});
+  const raw=fu.deepClone(document?.getFlag?.(FLAG,"iceProfile") ?? document?.flags?.[FLAG]?.iceProfile ?? {});
+  return moduleCategory(document)==="blackIce" && document.actor ? rules.iceStats(document.actor,document,raw) : raw;
 }
 
 function hardwareData(document) {
@@ -1515,7 +1534,7 @@ function hardwareSlotCost(document) {
 }
 
 function moduleItemMatches(item, slug) {
-  if (!item) return false;
+  if (!item || item.suppressed) return false;
   if (moduleSlug(item) === slug || canonicalNetrunnerCapability(item) === slug) return true;
   const expectedName = MODULE_ITEM_NAMES.get(slug);
   return Boolean(expectedName && cleanModuleName(item.name) === expectedName);
@@ -1558,10 +1577,13 @@ function netrunnerInterfaceLevel(actor) {
 
 function compiledScriptLimit(actor, interfaceLevel = netrunnerInterfaceLevel(actor)) {
   const bonuses = archetypeBonuses(actor);
-  const totalKnown = Math.max(QUICKHACK_INTERFACE.length, Object.keys(quickhackSavedSources(actor)).length);
-  if (bonuses.compileAll || actorHasModuleItem(actor, "full-arsenal")) return totalKnown;
+  const totalKnown = new Set([...QUICKHACK_INTERFACE.map(i=>i.slug),...Object.keys(quickhackSavedSources(actor))]).size;
+  if (bonuses.compileAll || actorHasModuleItem(actor, "full-arsenal")) return quickhackOwnedSlugs(actor).size;
   const base = [0, 2, 4, 5, 6][interfaceLevel] ?? 0;
-  const expanded = Number(bonuses.compiledSlots ?? 0) || featCount(actor, "expanded-cache");
+  const rank = actor?.getStatistic?.("computers")?.rank ?? actor?.skills?.computers?.rank;
+  const level = Number(actor?.level ?? actor?.system?.details?.level?.value ?? 0);
+  const allowed = level && rank!=null ? Number(level>=4)+Number(level>=10 && rank>=2)+Number(level>=16 && rank>=4) : 3;
+  const expanded = Math.min(allowed,Number(bonuses.compiledSlots ?? 0) || featCount(actor, "expanded-cache"));
   return Math.min(totalKnown, base + expanded);
 }
 
@@ -1671,13 +1693,16 @@ function normalizedCompiledScriptIdsForDeck(actor, deckId, interfaceLevel = netr
   if (!deckId) return [];
   const available = quickhackOwnedSlugs(actor);
   const limit = compiledScriptLimit(actor, interfaceLevel);
+  const all = actorHasModuleItem(actor,"full-arsenal");
+  if(all && deckId!==currentDeckItemId(actor))return [];
   const runtime = deckRuntime(actor, deckId);
   const stored = Array.isArray(runtime.compiledQuickhackIds) ? runtime.compiledQuickhackIds : [];
   const assigned = Object.entries(assignmentMap(actor, "quickhackAssignments"))
     .filter(([slug, assignedDeck]) => assignedDeck === deckId && available.has(slug))
     .map(([slug]) => slug);
   const requirements = new Map(QUICKHACK_INTERFACE.map(({ slug, interface: required }) => [slug, required]));
-  return [...new Set([...stored, ...assigned])]
+  for (const [k,v] of Object.entries(quickhackSavedSources(actor)))if(!requirements.has(k))requirements.set(k,Number(softwareData(v).interface??1));
+  return [...new Set(all?[...available]:[...stored, ...assigned])]
     .filter((slug) => available.has(slug) && (requirements.get(slug) ?? 1) <= interfaceLevel)
     .slice(0, limit);
 }
@@ -1687,6 +1712,7 @@ function normalizedCompiledScriptIds(actor, interfaceLevel = netrunnerInterfaceL
 }
 
 async function setCompiledScript(actor, slug, compiled) {
+  if(actorHasModuleItem(actor,"full-arsenal"))return ui.notifications.info("Полный арсенал · все скрипты уже подготовлены.");
   if (!actor?.isOwner) return ui.notifications.warn("У вас нет прав на изменение этого персонажа.");
   const item = await virtualQuickhackBySlug(actor, slug);
   if (!item) return ui.notifications.warn("Скрипт не найден в библиотеке Интерфейса.");
@@ -1749,12 +1775,12 @@ async function connectAndCompileQuickhack(actor, deckId, slug) {
 async function ensureGrantedQuickhacks(actor, { notify = false } = {}) {
   if (!actor?.isOwner) return { created: 0, compiled: 0, attached: 0 };
   const hasDedication = actorHasModuleItem(actor, "netrunner-dedication");
-  if (!hasDedication || actor.getFlag(FLAG, "starterQuickhacksInitialized")) return { created: 0, compiled: 0, attached: 0 };
+  if (!hasDedication || actorHasModuleItem(actor,"full-arsenal") || actor.getFlag(FLAG, "starterQuickhacksInitialized")) return { created: 0, compiled: 0, attached: 0 };
   const deckId = currentDeckItemId(actor);
   if (!deckId) return { created: 0, compiled: 0, attached: 0 };
   const starterSlugs = QUICKHACK_GRANTS_BY_FEAT["netrunner-dedication"] ?? [];
   const current = normalizedCompiledScriptIdsForDeck(actor, deckId);
-  const next = [...new Set([...current, ...starterSlugs])].slice(0, compiledScriptLimit(actor));
+  const next = [...new Set([...current, ...starterSlugs.slice(0,2)])].slice(0, compiledScriptLimit(actor));
   const assignments = assignmentMap(actor, "quickhackAssignments");
   for (const slug of next) assignments[slug] = deckId;
   let state = await ensureMultiDeckState(actor);
@@ -1848,10 +1874,12 @@ async function refreshOwnedInterfaceFeatTemplates(actor) {
     const nextDescription = String(template.system?.description?.value ?? "");
     const currentRules = owned.system?.rules ?? [];
     const currentDescription = String(owned.system?.description?.value ?? "");
-    if (JSON.stringify(currentRules) === JSON.stringify(nextRules) && currentDescription === nextDescription) continue;
+    const revised = currentDescription.replace("Автоматически добавляются в инвентарь:", "В библиотеке Интерфейса открываются следующие быстрые скрипты:");
+    const safeDescription = revised===nextDescription || !currentDescription ? nextDescription : revised;
+    if (JSON.stringify(currentRules) === JSON.stringify(nextRules) && currentDescription === safeDescription) continue;
     await owned.update({
       "system.rules": nextRules,
-      "system.description.value": nextDescription,
+      "system.description.value": safeDescription,
       [`flags.${FLAG}.version`]: VERSION,
     }, { render: false });
     updated += 1;
@@ -1876,12 +1904,12 @@ function statisticDcValue(statistic) {
   return Number(dc?.value?.value ?? 0) || null;
 }
 
-async function rollComputersCheck(actor, { defense = null, label = "Проверка Компьютеров", rollOptions = [], modifier = 0, callback = null } = {}) {
+async function rollComputersCheck(actor, { defense = null, label = "Проверка Компьютеров", rollOptions = [], modifier = 0, callback = null, target: chosen, dc: explicitDC, includesHeat=false } = {}) {
   if (!actor) return ui.notifications.warn("Выберите персонажа.");
   const statistic = actor.getStatistic?.("computers") ?? actor.skills?.computers ?? actor.system?.skills?.computers;
-  const target = selectedTargetActor();
+  const target = chosen===undefined?selectedTargetActor():chosen;
   const targetTokens = [...(game.user?.targets ?? [])].filter(t => t.actor);
-  const markedOptions = targetTokens.length === 1 ? subclassTargetRollOptions(actor, targetTokens[0].document?.uuid) : [];
+  const markedOptions = targetTokens.length === 1 && targetTokens[0].actor===target ? subclassTargetRollOptions(actor, targetTokens[0].document?.uuid) : [];
   let dc = null;
   let resolvedDefense = defense;
   if (defense && target) {
@@ -1903,18 +1931,24 @@ async function rollComputersCheck(actor, { defense = null, label = "Провер
     }
   }
 
+  if(explicitDC!=null&&Number.isFinite(Number(explicitDC)))dc={value:Number(explicitDC),label:target?.name??label};
   let rollStatistic = statistic;
-  const numericModifier = Number(modifier) || 0;
-  if (numericModifier && statistic?.clone && game.pf2e?.Modifier) {
-    const mapModifier = new game.pf2e.Modifier({
+  const heat=includesHeat||typeof runner==="undefined"?0:rules.heatPenalty(actor,runner.current(actor));
+  const numericModifier = (Number(modifier) || 0)+heat;
+  const modifierClass = game.pf2e?.Modifier ?? game.sf2e?.Modifier;
+  if (numericModifier && statistic?.clone && modifierClass) {
+    const mapModifier = new modifierClass({
       slug: "netrunning-map",
-      label: "Сетевой штраф многократной атаки",
+      label: "Поправка сетевой проверки",
       modifier: numericModifier,
       type: "untyped",
     });
     rollStatistic = statistic.clone({ check: { modifiers: [mapModifier] } });
   }
 
+  if(numericModifier && rollStatistic===statistic && dc){
+    dc={...dc,value:dc.value-numericModifier,label:dc.label+" · с учётом поправки "+formatSigned(numericModifier)};
+  }
   const roller = rollStatistic?.check?.roll ?? rollStatistic?.roll;
   if (typeof roller === "function") {
     return roller.call(rollStatistic.check ?? rollStatistic, {
@@ -1925,7 +1959,7 @@ async function rollComputersCheck(actor, { defense = null, label = "Провер
     });
   }
 
-  const checkModifier = getComputers(actor) + numericModifier;
+  const checkModifier = getComputers(actor) + (dc && rollStatistic===statistic?0:numericModifier);
   const roll = await new Roll(`1d20 + ${checkModifier}`).evaluate();
   const message = await roll.toMessage({
     speaker: ChatMessage.getSpeaker({ actor }),
@@ -1984,6 +2018,9 @@ async function rollNetworkAttack(actor, sourceItem = null) {
   const dcValue = statisticDcValue(targetComputers);
   if (!dcValue) return ui.notifications.warn(`${targetActor.name}: не удалось определить КС Компьютеров.`);
 
+  if(typeof runner!=="undefined" && (targetActor.isOwner||rules.has(targetActor,'digital-double')) && targetActor!==actor && (await runner.defend(targetActor,actor,"attack","computers")).miss)return;
+  const matrix=typeof runner!=="undefined"&&runner.attackMark(actor,targetActor.uuid);
+  if(matrix)attackTargetOptions.push('target:condition:off-guard');
   const tracker = networkAttackTracker(actor);
   const mapPenalty = networkAttackMapPenalty(tracker.count);
   let damagePromise = null;
@@ -2034,6 +2071,10 @@ async function rollNetworkAttack(actor, sourceItem = null) {
   });
   if (!result) return result;
   await recordNetworkAttackUse(actor, tracker);
+  if(typeof runner!=="undefined"){
+    if(matrix)await runner.save(actor,{matrixTarget:null});
+    await runner.afterHostile(actor,false);
+  }
   await (damagePromise ?? resolveDamage(result, { dc: { value: dcValue }, target: targetActor, resolvedDefense: "computers" }));
   return result;
 }
@@ -2081,12 +2122,14 @@ export async function rollCloakCheck(actor = null) {
 
   const result = await rollComputersCheck(actor, {
     label: "Плащ",
+    modifier: Number(!!rules.state(actor).cloakBonus),
     rollOptions: ["netrunning:check:cloak"],
     callback: async (roll, _outcome, message) => {
       await recordOnce(roll ?? message);
     },
   });
   await (recordPromise ?? recordOnce(result));
+  if(recordPromise && rules.state(actor).cloakBonus)await runner.save(actor,{cloakBonus:false});
   if (!recordPromise) ui.notifications.warn("Бросок Плаща выполнен, но итог не удалось записать автоматически.");
   if (netrunnerInterfaceApp?.rendered && netrunnerInterfaceApp.actorId === actor.id) {
     await netrunnerInterfaceApp.render({ force: true });
@@ -2217,26 +2260,9 @@ async function rollOwnedQuickhack(actor, item) {
   if (technologyIntegrityCurrent(item) <= 0) return ui.notifications.warn("Целостность скрипта равна 0. Сначала отремонтируйте его.");
   if (!quickhackIsAvailable(item, netrunnerInterfaceLevel(actor))) return ui.notifications.warn("Этот скрипт недоступен текущему уровню Интерфейса.");
   const slug = moduleSlug(item);
-  let assignedDeckId = assignmentMap(actor, "quickhackAssignments")[slug] ?? null;
-  if (!assignedDeckId) {
-    await setCompiledScript(actor, slug, true);
-    assignedDeckId = assignmentMap(actor, "quickhackAssignments")[slug] ?? null;
-    if (!assignedDeckId) return;
-  }
-  const currentDeckId = currentDeckItemId(actor);
-  if (assignedDeckId !== currentDeckId) {
-    const deckName = actor?.items?.get?.(assignedDeckId)?.name ?? "другую кибердеку";
-    if (connectedDeckIds(actor).includes(assignedDeckId)) return ui.notifications.warn(`Переключитесь на ${deckName} — 1 действие — перед использованием этого скрипта.`);
-    return ui.notifications.warn(`${deckName} не подключена. Подключение занимает 1 действие при свободном месте; замена одной подключённой деки другой — 3 действия.`);
-  }
-  if (!normalizedCompiledScriptIdsForDeck(actor, assignedDeckId).includes(slug)) return ui.notifications.warn("Этот скрипт не скомпилирован в текущей кибердеке.");
-  const meta = QUICKHACK_INTERFACE.find((entry) => entry.slug === slug);
-  const actions = Number(meta?.actions ?? softwareData(item).actions ?? 1);
-  return rollComputersCheck(actor, {
-    defense: meta?.defense ?? softwareData(item).defense,
-    label: `${cleanModuleName(item.name)} ${actionGlyph(actions)} (${actionCountText(actions)})`,
-    deckId: assignedDeckId,
-  });
+  const current=currentDeckItemId(actor);
+  if(!current||!normalizedCompiledScriptIdsForDeck(actor,current).includes(slug))return ui.notifications.warn("Скрипт не подготовлен на текущей кибердеке.");
+  return runner.script(actor,item);
 }
 
 async function getPackDocuments(collection) {
@@ -2485,7 +2511,8 @@ function deckRuntime(actor, deckId) {
 function adjustDeckForActor(actor, deck, deckId = deck?.itemId ?? currentDeckItemId(actor)) {
   const result = fu.deepClone(deck);
   const bonuses = archetypeBonuses(actor);
-  const programBonus = Number(bonuses.programSlots ?? 0) || (actorHasModuleItem(actor, "neural-partition") ? 1 : 0);
+  const home = rules.state(actor).prep?.deck ?? actor.getFlag?.(FLAG,'multiDeck')?.connectedDeckIds?.[0] ?? ownedCyberdeckIds(actor)[0];
+  const programBonus = home===deckId ? Number(bonuses.programSlots ?? 0) || Number(actorHasModuleItem(actor,"neural-partition")) : 0;
   const threadFallback = (actorHasModuleItem(actor, "parallel-threads") ? 1 : 0) + (actorHasModuleItem(actor, "black-ice-master") ? 1 : 0);
   const threadBonus = Number(bonuses.threads ?? 0) || threadFallback;
   const overheatBonus = Number(bonuses.overheatMax ?? 0) || (actorHasModuleItem(actor, "safe-overclock") ? 4 : 0);
@@ -2493,7 +2520,7 @@ function adjustDeckForActor(actor, deck, deckId = deck?.itemId ?? currentDeckIte
   result.programSlots = Number(result.programSlots ?? 0) + programBonus;
   result.threads = Number(result.threads ?? 0) + threadBonus;
   result.overheatMax = Math.max(Number(result.overheatMax ?? 3), overheatBonus || 3);
-  if (deckId && hasInstalledHardware(actor, "hardware-range-upgrade", deckId)) result.range += 10;
+  result.range=rules.rangeFor(actor,result.range,deckId && hasInstalledHardware(actor,"hardware-range-upgrade",deckId));
   result.slots = Number(result.programSlots ?? 0) + Number(result.universalSlots ?? 0);
   result.hardwareCapacity = Number(result.hardwareSlots ?? 0) + Number(result.universalSlots ?? 0);
   return result;
@@ -2833,7 +2860,7 @@ function hasInstalledHardware(actor, slug, deckId = currentDeckItemId(actor)) {
 }
 
 function effectiveSoftwareSlotCost(actor, document, deckId = currentDeckItemId(actor)) {
-  const base = softwareSlotCost(document);
+  const base = moduleCategory(document)==="blackIce" ? rules.iceStats(actor,document,document.flags?.[FLAG]?.iceProfile??{}).slots : softwareSlotCost(document);
   if (moduleSlug(document) === "black-ice-skunk" && hasInstalledHardware(actor, "hardware-perfume-shop", deckId)) return Math.min(base, 1);
   return base;
 }
@@ -3046,7 +3073,8 @@ async function syncDeckRuntime(actor) {
     await syncSystemResource(actor, "netrunning-overheat", Number(currentDeck.overheat ?? 0));
     const effect = actor.itemTypes?.effect?.find((item) => item.getFlag(FLAG, "activeDeckEffect"));
     const effectDeckId = effect?.getFlag?.(FLAG, "deck")?.itemId ?? effect?.flags?.[FLAG]?.deck?.itemId ?? null;
-    if (!effect || effectDeckId !== currentDeck.itemId) await createActiveDeckEffect(actor, currentDeck);
+    const oldDeck=effect?.flags?.[FLAG]?.deck;
+    if (!effect || effectDeckId !== currentDeck.itemId || ['threads','overheatMax','range','programSlots'].some(k=>oldDeck?.[k]!==currentDeck[k])) await createActiveDeckEffect(actor, currentDeck);
   } else {
     await syncSystemResource(actor, "netrunning-threads", 0);
     await syncSystemResource(actor, "netrunning-overheat", 0);
@@ -3228,7 +3256,7 @@ async function forceDeactivateSoftware(actor, itemId) {
   if (changed) await writeMultiDeckState(actor, state);
 }
 
-async function setSoftwareInstalled(actor, itemId, install) {
+async function setSoftwareInstalled(actor, itemId, install, options={}) {
   if (!actor?.isOwner) return ui.notifications.warn("У вас нет прав на изменение этого персонажа.");
   const item = actor.items.get(itemId);
   if (!item || !["programs", "blackIce"].includes(moduleCategory(item))) return ui.notifications.warn("Программный предмет не найден на листе.");
@@ -3246,6 +3274,20 @@ async function setSoftwareInstalled(actor, itemId, install) {
     const cost = effectiveSoftwareSlotCost(actor, item, deckId);
     const projected = slotCapacityState(deck, pUsed + cost, hUsed);
     if (!projected.valid) return ui.notifications.warn(`Недостаточно слотов в ${deck.name}: требуется ${cost}, свободно ${Math.max(0, projected.programMaxNow - pUsed)}.`);
+    if(moduleCategory(item)==="programs" && rules.has(actor,"hardware-specialist") && !options.free){
+      const legend=Number(actor.getStatistic?.("computers")?.rank??actor.skills?.computers?.rank)>=4;
+      let time="1 минута";
+      if(legend){
+        const method=await runner.select("Аппаратный специалист",[["minute","За 1 минуту"],["actions","За 3 действия"]]);
+        if(!method)return;
+        if(method==="actions"){
+          const session=rules.session(actor);
+          if(session?.runnerBridge && !session.runnerSpend("hardware-specialist",3,"Установить программу"))return;
+          time="◆◆◆";
+        }
+      }
+      await runner.emit(actor,"Аппаратный специалист",item.name+" · установка · "+time);
+    }
     await forceDeactivateSoftware(actor, itemId);
     await setAssignment(actor, "softwareAssignments", itemId, true, { deckId });
   } else {
@@ -3317,6 +3359,7 @@ async function setSoftwareActive(actor, itemId, active, { silent = false } = {})
   });
   await writeMultiDeckState(actor, nextState);
   await syncDeckRuntime(actor);
+  if (active && moduleCategory(item)==="blackIce") await runner.launched(actor,itemId);
   if (!silent) ui.notifications.info(`${cleanModuleName(item.name)} (${deck.name}): ${active ? "запущен" : "остановлен"}.`);
 }
 
@@ -3342,11 +3385,11 @@ function formatEddies(value) {
 
 function degreeFromCheckRoll(roll, dc) {
   const direct = roll?.degreeOfSuccess;
-  if (Number.isFinite(Number(direct))) return Number(direct);
-  const outcome = roll?.options?.degreeOfSuccess ?? roll?.flags?.pf2e?.context?.outcome;
+  if (direct!=null && Number.isFinite(Number(direct))) return Number(direct);
+  const outcome = roll?.options?.degreeOfSuccess ?? roll?.flags?.sf2e?.context?.outcome ?? roll?.flags?.pf2e?.context?.outcome;
   const names = { criticalFailure: 0, failure: 1, success: 2, criticalSuccess: 3, "critical-failure": 0, "critical-success": 3 };
   if (typeof outcome === "string" && outcome in names) return names[outcome];
-  const total = Number(roll?.total ?? 0);
+  const total = Number(extractRollTotal(roll) ?? 0);
   let degree = total >= dc + 10 ? 3 : total >= dc ? 2 : total <= dc - 10 ? 0 : 1;
   const die = Number(roll?.dice?.[0]?.total ?? roll?.terms?.find?.((term) => term?.faces === 20)?.total ?? 0);
   if (die === 20) degree = Math.min(3, degree + 1);
@@ -3400,6 +3443,8 @@ async function destroyOwnedSoftware(actor, itemId) {
   if (!actor?.isOwner) return ui.notifications.warn("У вас нет прав на изменение этого персонажа.");
   const item = actor.items.get(itemId) ?? await virtualQuickhackBySlug(actor, itemId);
   if (!isRepairableTechnology(item)) return ui.notifications.warn("Ремонтируемый технологический предмет не найден.");
+  if(moduleCategory(item)==="blackIce" && rules.has(actor,"black-ice-master") && !rules.used(actor,"master-repair") && !rules.state(actor).firstDestroyed)
+    await runner.save(actor,{firstDestroyed:itemId});
   if (moduleCategory(item) === "blackIce") await dismissBlackIce({ ownerActor: actor, itemId, silent: true });
   await detachDestroyedTechnology(actor, item);
   const refreshed = actor.items.get(itemId) ?? item;
@@ -3424,6 +3469,11 @@ async function repairOwnedSoftware(actor, itemId) {
   const max = technologyIntegrityMax(item);
   if (!technologyDestroyed(item) && technologyIntegrityCurrent(item) >= max) return ui.notifications.info("Предмет уже имеет полную Целостность.");
 
+  if(technologyDestroyed(item)&&moduleCategory(item)==="blackIce" && rules.has(actor,"black-ice-master") && rules.state(actor).firstDestroyed===itemId && !rules.used(actor,"master-repair") && await runner.confirm("Владыка Чёрного ЛЬДА","Завершить 10 минут ремонта без проверки?")){
+    await item.update({["flags."+FLAG+".integrityCurrent"]:max,["flags."+FLAG+".destroyed"]:false,["flags."+FLAG+".-=replacementCostRequired"]:null,["flags."+FLAG+".-=repairRetryAfter"]:null,"system.hp.max":max,"system.hp.value":max});
+    await runner.save(actor,{firstDestroyed:null},[["master-repair"]]);
+    return runner.emit(actor,"Владыка Чёрного ЛЬДА",item.name+" · 10 минут ремонта, Целостность восстановлена.");
+  }
   const criticalBonus = actor.getFlag?.(FLAG, "repairCriticalBonus") ?? null;
   if (criticalBonus && Number(criticalBonus.expiresAt ?? 0) > 0 && now > Number(criticalBonus.expiresAt)) {
     await actor.unsetFlag(FLAG, "repairCriticalBonus");
@@ -3861,6 +3911,7 @@ function chatDescriptionRaw(document) {
 
 function descriptionDeckContextId(document, actor) {
   if (!document || !actor) return null;
+  if (document._virtualQuickhack && actorHasModuleItem(actor,"full-arsenal"))return currentDeckItemId(actor);
   if (document._virtualQuickhack) return assignmentMap(actor, "quickhackAssignments")[moduleSlug(document)] ?? null;
   if (!actor?.items?.get?.(document.id)) return null;
   const category = moduleCategory(document);
@@ -4215,11 +4266,11 @@ function searchToolbar(scope, label, value = "") {
 
 async function renderActionCard(item, { actor, disabled = "", presetId = null, searchable = false } = {}) {
   const slug = moduleSlug(item);
-  const actions = Number(item.system?.actions?.value ?? (item.system?.actionType?.value === "free" ? 0 : 1));
+  const actions = rules.actionCost(actor,slug,Number(item.system?.actions?.value ?? (item.system?.actionType?.value === "free" ? 0 : 1)));
   const category = item.system?.category ?? "interaction";
   const description = await enrichDescription(item, actor);
   const rollMeta = ACTION_ROLL_META.get(slug);
-  const rollButton = rollMeta
+  const rollButton = rollMeta || ["direct-connect","decrypt","control-node","issue-command","copy-data","reboot-cyberdeck","safe-disconnect","deep-dive","end-deep-dive","digital-move"].includes(slug)
     ? `<button type="button" data-net-action="roll-action" data-slug="${slug}"><i class="fa-solid fa-dice-d20"></i> Проверка</button>`
     : "";
   const presetControl = presetId
@@ -4295,7 +4346,7 @@ function capacityCards(deck, slots, threadUsage) {
   </div>`;
 }
 
-async function buildNetrunnerInterfaceHtml(actorId = null, activeTab = "deck", searchQueries = {}, viewMode = "classic", activePresetId = null, gmMode = false, rangeDeckId = null) {
+async function buildNetrunnerInterfaceHtml(actorId = null, activeTab = "deck", searchQueries = {}, viewMode = "classic", activePresetId = null, gmMode = false, rangeDeckId = null, app = {}) {
   const actors = ownedNetrunnerActors().filter((entry) => !gmMode || entry.type === "npc");
   const actor = game.actors.get(actorId) ?? actorFromContext() ?? actors[0] ?? null;
   if (!actor) return `<div class="netrunner-ui-empty"><h2>Нет доступного персонажа</h2><p>Создайте персонажа SF2e или назначьте его пользователю.</p></div>`;
@@ -4311,6 +4362,7 @@ async function buildNetrunnerInterfaceHtml(actorId = null, activeTab = "deck", s
   const available = new Set(availableQuickhackSlugs(interfaceLevel));
   const actorOptions = actors.map((entry) => `<option value="${entry.id}" ${entry.id === actor.id ? "selected" : ""}>${fu.escapeHTML(entry.name)}</option>`).join("");
 
+  if(activeTab==="combat")return consoleHtml(app,actor,runner,actorOptions);
   const deckItems = actorModuleItems(actor, "cyberdecks");
   const connectedIds = connectedDeckIds(actor);
   const connectedSet = new Set(connectedIds);
@@ -4369,7 +4421,8 @@ async function buildNetrunnerInterfaceHtml(actorId = null, activeTab = "deck", s
     const slug = moduleSlug(item);
     const meta = QUICKHACK_INTERFACE.find((entry) => entry.slug === slug) ?? { interface: Number(softwareData(item).interface ?? 1), defense: softwareData(item).defense ?? "fortitude", actions: Number(softwareData(item).actions ?? 1) };
     const unlocked = available.has(slug) || quickhackIsAvailable(item, interfaceLevel);
-    const assignedDeckId = assignmentMap(actor, "quickhackAssignments")[slug] ?? null;
+    const arsenal=actorHasModuleItem(actor,"full-arsenal");
+    const assignedDeckId = arsenal?currentDeckId:assignmentMap(actor, "quickhackAssignments")[slug] ?? null;
     const assignedDeckName = assignedDeckId ? (actor.items.get(assignedDeckId)?.name ?? "кибердека") : null;
     const isAttached = Boolean(assignedDeckId);
     const isCompiled = Boolean(assignedDeckId) && normalizedCompiledScriptIdsForDeck(actor, assignedDeckId, interfaceLevel).includes(slug);
@@ -4385,7 +4438,7 @@ async function buildNetrunnerInterfaceHtml(actorId = null, activeTab = "deck", s
       hasUsableDeck: usableScriptDeckItems.length > 0, usable, unlocked,
     });
     const scriptAttr = `data-item-id="${fu.escapeHTML(slug)}"`;
-    const primary = scriptAction === "locked"
+    const primary = arsenal && isCompiled ? '<span class="net-ui-running">Полный арсенал</span>' : scriptAction === "locked"
       ? `<span class="net-ui-lock"><i class="fa-solid fa-lock"></i> Интерфейс ${meta.interface}</span>`
       : scriptAction === "uncompile"
         ? `<button type="button" data-net-action="uncompile" ${scriptAttr} ${disabled}>Снять</button>`
@@ -4476,7 +4529,7 @@ async function buildNetrunnerInterfaceHtml(actorId = null, activeTab = "deck", s
     const integrity = integrityControls(item, canEdit);
     const deckLabel = assignedDeckName ? ` · Установлено: ${fu.escapeHTML(assignedDeckName)}${active ? ` · Запущено: ${fu.escapeHTML(assignedDeckName)}` : ""}` : " · Не установлен";
     return `<tr class="${installed ? "is-installed" : "is-owned"} ${active ? "is-active-ice" : ""} ${current <= 0 ? "is-broken" : ""} ${destroyed ? "is-destroyed" : ""}" data-net-search-item data-net-search-group="${item.id}" data-net-search-text="${fu.escapeHTML(`${cleanModuleName(item.name)} ${slug} ${DEFENSE_LABELS[profile.targetDefense] ?? profile.targetDefenseLabel ?? "Computers DC"}`)}">
-      <td><strong>${fu.escapeHTML(cleanModuleName(item.name))} <span class="net-ui-actions">${actionGlyph(Number(profile.actions ?? 1))}</span></strong>${active ? `<span class="net-ui-running">ЗАПУЩЕН</span>` : ""}${destroyed ? `<span class="net-ui-destroyed">УНИЧТОЖЕН</span>` : ""}<small>Процедура: ${actionCountText(Number(profile.actions ?? 1))} · КС цели: ${fu.escapeHTML(DEFENSE_LABELS[profile.targetDefense] ?? profile.targetDefenseLabel ?? "Computers DC")} · запуск: 2 действия · частота: одна Процедура за раунд · ${Number(profile.slots ?? 1)} программных сл. · ${softwareThreadCost(item)} поток${deckLabel}</small></td>
+      <td><strong>${fu.escapeHTML(cleanModuleName(item.name))} <span class="net-ui-actions">${actionGlyph(Number(profile.actions ?? 1))}</span></strong>${active ? `<span class="net-ui-running">ЗАПУЩЕН</span>` : ""}${destroyed ? `<span class="net-ui-destroyed">УНИЧТОЖЕН</span>` : ""}<small>Процедура: ${actionCountText(Number(profile.actions ?? 1))} · КС цели: ${fu.escapeHTML(DEFENSE_LABELS[profile.targetDefense] ?? profile.targetDefenseLabel ?? "Computers DC")} · запуск: ${actionCountText(rules.actionCost(actor,"launch-black-ice",2))} · частота: одна Процедура за раунд · ${Number(profile.slots ?? 1)} программных сл. · ${softwareThreadCost(item)} поток${deckLabel}</small></td>
       <td><button class="net-ui-stat" data-net-action="roll-ice" data-mode="detection" data-mod="${Number(profile.detection ?? 0)}" data-name="${fu.escapeHTML(cleanModuleName(item.name))}" data-item-id="${item.id}" data-slug="${slug}" ${installed ? "" : "disabled"}>${formatSigned(detection)} / ${10 + detection}</button></td>
       <td><button class="net-ui-stat" data-net-action="roll-ice" data-mode="speed" data-mod="${Number(profile.speed ?? 0)}" data-name="${fu.escapeHTML(cleanModuleName(item.name))}" data-item-id="${item.id}" data-slug="${slug}" ${installed ? "" : "disabled"}>${formatSigned(speed)}</button></td>
       <td><button class="net-ui-stat" data-net-action="roll-ice" data-mode="attack" data-mod="${Number(profile.attack ?? 0)}" data-name="${fu.escapeHTML(cleanModuleName(item.name))}" data-item-id="${item.id}" data-slug="${slug}" data-defense="${profile.targetDefense ?? "computers"}" ${active ? "" : "disabled"} title="Цель: ${fu.escapeHTML(DEFENSE_LABELS[profile.targetDefense] ?? profile.targetDefenseLabel ?? "Computers DC")}">${formatSigned(attack)}</button></td>
@@ -4608,7 +4661,7 @@ class NetrunnerInterfaceApplication extends ApplicationV2Base {
     if (gmMode) applicationOptions.id = "sf2e-npc-cyberdeck-gm";
     super(applicationOptions);
     this.actorId = actor?.id ?? null;
-    this.activeTab = "deck";
+    this.activeTab = gmMode || viewMode==="archive" ? "deck" : "combat";
     this.searchQueries = {};
     this.activePresetId = null;
     this.rangeDeckId = null;
@@ -4619,7 +4672,7 @@ class NetrunnerInterfaceApplication extends ApplicationV2Base {
     this._viewportFitted = false;
   }
   async _renderHTML() {
-    return buildNetrunnerInterfaceHtml(this.actorId, this.activeTab, this.searchQueries, this.viewMode, this.activePresetId, this.gmMode, this.rangeDeckId);
+    return buildNetrunnerInterfaceHtml(this.actorId, this.activeTab, this.searchQueries, this.viewMode, this.activePresetId, this.gmMode, this.rangeDeckId,this);
   }
   _replaceHTML(result, content) { content.innerHTML = result; }
 
@@ -4727,6 +4780,7 @@ class NetrunnerInterfaceApplication extends ApplicationV2Base {
     for (const id of Object.keys(NETRUNNER_INTERFACE_THEMES)) root.classList.toggle(`net-theme-${id}`, id === this.viewMode);
     root.classList.toggle("is-net-fullscreen", this.fullscreen);
     this._syncWindowControls();
+    bindConsole(this,runner);
     if (!this._viewportFitted) {
       this._viewportFitted = true;
       this._constrainToViewport();
@@ -4748,6 +4802,7 @@ class NetrunnerInterfaceApplication extends ApplicationV2Base {
       const nextActor = game.actors.get(event.currentTarget.value);
       if (this.gmMode) await prepareNpcCyberdeckActor(nextActor);
       this.actorId = nextActor?.id ?? event.currentTarget.value;
+      this.consoleId=null;this.fast=false;this.consoleFilter="";
       this.activePresetId = null;
       this.rangeDeckId = null;
       await this.render({ force: true });
@@ -4854,26 +4909,8 @@ class NetrunnerInterfaceApplication extends ApplicationV2Base {
           case "open-digital-actors": await openDigitalActors(); break;
           case "open-builder": await openNetrunnerBuilder(actor); break;
           case "roll-computers": await rollComputersCheck(actor); break;
-          case "roll-action": {
-            const slug = target.dataset.slug;
-            if (slug === "cloak-net") {
-              await rollCloakCheck(actor);
-              break;
-            }
-            if (slug === "network-attack") {
-              await rollNetworkAttack(actor, await findModuleItem(slug));
-              break;
-            }
-            const item = await findModuleItem(slug);
-            const meta = ACTION_ROLL_META.get(slug) ?? {};
-            await rollComputersCheck(actor, {
-              defense: meta.defense ?? null,
-              label: cleanModuleName(item?.name ?? slug),
-              rollOptions: meta.option ? [meta.option] : [],
-            });
-            break;
-          }
-          case "roll-cloak": await rollCloakCheck(actor); break;
+          case "roll-action": await runner.action(actor,target.dataset.slug); break;
+          case "roll-cloak": await runner.action(actor,"cloak-net"); break;
           case "set-cloak": await setCloakCheckValue(actor, root.querySelector("[data-net-cloak-input]")?.value); await this.render({ force: true }); break;
           case "adjust-cloak": await adjustCloakCheckValue(actor, Number(target.dataset.delta ?? 0)); await this.render({ force: true }); break;
           case "clear-cloak": await clearCloakCheck(actor); await this.render({ force: true }); break;
@@ -4938,8 +4975,13 @@ class NetrunnerInterfaceApplication extends ApplicationV2Base {
           case "resource": await changeDeckResource(target.dataset.kind, Number(target.dataset.delta ?? 0), actor, target.dataset.deckId || currentDeckItemId(actor), { chat: false }); await this.render({ force: true }); break;
           case "install-software": await setSoftwareInstalled(actor, target.dataset.itemId, true); await this.render({ force: true }); break;
           case "uninstall-software": await setSoftwareInstalled(actor, target.dataset.itemId, false); await this.render({ force: true }); break;
-          case "activate-software": await setSoftwareActive(actor, target.dataset.itemId, true); await this.render({ force: true }); break;
-          case "deactivate-software": await setSoftwareActive(actor, target.dataset.itemId, false); await this.render({ force: true }); break;
+          case "activate-software": await consoleSoftware(actor,actor.items.get(target.dataset.itemId)); await this.render({ force: true }); break;
+          case "deactivate-software": {
+            const session=rules.session(actor);
+            if(session?.runnerBridge)await session.toggleOwnedSoftware(target.dataset.itemId,false);
+            else await setSoftwareActive(actor,target.dataset.itemId,false);
+            await this.render({ force: true }); break;
+          }
           case "install-hardware": await setHardwareInstalled(actor, target.dataset.itemId, true); await this.render({ force: true }); break;
           case "uninstall-hardware": await setHardwareInstalled(actor, target.dataset.itemId, false); await this.render({ force: true }); break;
           case "software-integrity": await changeSoftwareIntegrity(actor, target.dataset.itemId, Number(target.dataset.delta ?? 0)); await this.render({ force: true }); break;
@@ -4971,6 +5013,7 @@ class NetrunnerInterfaceApplication extends ApplicationV2Base {
 
 export async function openNetrunnerInterface(actor = null, { viewMode = null } = {}) {
   actor ??= actorFromContext();
+  const archive=viewMode==="archive";
   viewMode = normalizeInterfaceView(viewMode ?? preferredInterfaceTheme());
   if (actor?.isOwner) {
     const featPlacement = snapshotNetrunnerFeatPlacement(actor);
@@ -5000,12 +5043,15 @@ export async function openNetrunnerInterface(actor = null, { viewMode = null } =
   }
   if (netrunnerInterfaceApp) {
     if (actor?.id) netrunnerInterfaceApp.actorId = actor.id;
+    netrunnerInterfaceApp.activeTab=archive?"deck":"combat";
+    netrunnerInterfaceApp.fast=false;
     netrunnerInterfaceApp.viewMode = viewMode;
     await netrunnerInterfaceApp.render(true);
     netrunnerInterfaceApp.bringToFront();
     return netrunnerInterfaceApp;
   }
   netrunnerInterfaceApp = new NetrunnerInterfaceApplication(actor, { viewMode });
+  netrunnerInterfaceApp.activeTab=archive?"deck":"combat";
   await netrunnerInterfaceApp.render(true);
   return netrunnerInterfaceApp;
 }
@@ -6033,7 +6079,7 @@ function blackIceRuntime(actor, { itemId = null, slug = null, mod = 0, targetDef
       item: game.actors.get(summon.ownerActorId)?.items?.get(summon.itemId) ?? null,
       slug: summon.slug ?? slug,
       ice: summon.iceName ?? cleanModuleName(actor.name),
-      profile: fu.deepClone(summon.profile ?? {}),
+      profile: game.actors.get(summon.ownerActorId)?.items?.get(summon.itemId) ? iceProfile(game.actors.get(summon.ownerActorId).items.get(summon.itemId)) : fu.deepClone(summon.profile ?? {}),
       baseComputers: Number(summon.baseComputers ?? 0),
     };
   }
@@ -6111,14 +6157,14 @@ function blackIceHardwareModifier(actor, slug, mode, item = null) {
   return 0;
 }
 
-export async function rollBlackIce({ actor = null, mode = "attack", mod = 0, ice = "Чёрный ЛЁД", itemId = null, slug = null, targetDefense = null } = {}) {
+export async function rollBlackIce({ actor = null, mode = "attack", mod = 0, ice = "Чёрный ЛЁД", itemId = null, slug = null, targetDefense = null, free = false } = {}) {
   actor ??= actorFromContext();
   if (!actor) return ui.notifications.warn("Выберите токен или назначьте персонажа пользователя.");
   const runtime = blackIceRuntime(actor, { itemId, slug, mod, targetDefense, ice });
   const base = Number(runtime.baseComputers ?? 0);
   const profileMod = Number(runtime.profile?.[mode] ?? mod ?? 0);
   const hardwareMod = blackIceHardwareModifier(runtime.ownerActor, runtime.slug, mode, runtime.item);
-  const totalModifier = base + profileMod + hardwareMod;
+  const totalModifier = base + profileMod + hardwareMod + (mode==="speed"?Number(runtime.profile.initiativeBonus??0):0);
   if (mode === "defense" || mode === "detection-dc") {
     return ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
@@ -6134,7 +6180,14 @@ export async function rollBlackIce({ actor = null, mode = "attack", mod = 0, ice
     });
   }
 
-  const targetActor = selectedTargetActor();
+  if(runtime.item){
+    if(!runner.active(runtime.ownerActor).includes(runtime.item.id))return ui.notifications.warn("Сначала запустите эту копию ЛЬДА.");
+    if(rules.session(runtime.ownerActor)?.runnerBridge)return rules.session(runtime.ownerActor).useOwnedIceProcedure(runtime.item.id,{free});
+    const p=rules.procedurePlan(runtime.ownerActor,runtime.item.id,free);
+    if(p.reason)return ui.notifications.warn(p.reason);
+    if(p.heat && !await runner.confirm("Рой Чёрного ЛЬДА","Дополнительная Процедура за 1 Перегрев?"))return;
+  }
+  const targetActor = game.user.targets.size===1?selectedTargetActor():null;
   if (!targetActor) return ui.notifications.warn("Назначьте одну цель токена (T), затем нажмите атаку Чёрного ЛЬДА.");
   const defense = runtime.profile?.targetDefense ?? targetDefense ?? "computers";
   const options = await chooseBlackIceAttackOptions(targetActor, defense);
@@ -6144,6 +6197,10 @@ export async function rollBlackIce({ actor = null, mode = "attack", mod = 0, ice
     ? (isDigitalProgramActor(targetActor) ? digitalActorProgramDc(targetActor) : programDefenseDc(targetActor, targetItem))
     : actorDefenseDc(targetActor, defense);
   if (!Number.isFinite(dc)) return ui.notifications.warn(`Не удалось определить ${BLACK_ICE_TARGET_LABELS[defense] ?? defense} цели.`);
+  if((targetActor.isOwner||rules.has(targetActor,'digital-double')) && targetActor!==runtime.ownerActor && (await runner.defend(targetActor,runtime.ownerActor,"ice",defense,{detection:runtime.profile.detection})).miss){
+    if(runtime.item)await runner.procedure(runtime.ownerActor,runtime.item.id,free);
+    return;
+  }
   const attackModifier = totalModifier + Number(options.map ?? 0);
   const roll = await new Roll(`1d20 + ${attackModifier}`).evaluate();
   const dieResult = Number(roll.dice?.[0]?.total ?? roll.terms?.find?.((term) => term?.faces === 20)?.total ?? 0);
@@ -6151,7 +6208,13 @@ export async function rollBlackIce({ actor = null, mode = "attack", mod = 0, ice
   const defenseLabel = BLACK_ICE_TARGET_LABELS[defense] ?? defense;
   const targetLabel = targetItem ? `${targetActor.name} — ${cleanModuleName(targetItem.name)}` : targetActor.name;
   const flavor = `<div class="sf2e-netrunning-journal"><h3>${fu.escapeHTML(runtime.ice)} — Процедура</h3><p><strong>Цель:</strong> ${fu.escapeHTML(targetLabel)}</p><p><strong>Атака:</strong> Компьютеры ${formatSigned(base)} + профиль ${formatSigned(profileMod)} + MAP ${formatSigned(options.map)} = <strong>${formatSigned(attackModifier)}</strong></p><p><strong>${fu.escapeHTML(defenseLabel)}:</strong> ${dc}</p><p><strong>Степень успеха:</strong> ${degreeLabel(degree)}</p><p>Примените эффект соответствующей степени успеха из описания Процедуры.</p></div>`;
-  return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor });
+  const message=await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor });
+  if(runtime.item){
+    await recordNetworkAttackUse(runtime.ownerActor,networkAttackTracker(runtime.ownerActor));
+    await runner.procedure(runtime.ownerActor,runtime.item.id,free);
+    await runner.afterHostile(runtime.ownerActor,false);
+  }
+  return message;
 }
 
 function blackIceActorSystem({ level, profile, baseComputers, description }) {
@@ -6505,6 +6568,8 @@ async function changeDeckResource(kind, delta, actor, deckId, { chat = true } = 
     state = updateDeckRuntimeState(state, deckId, { ...runtime, overheat });
     await writeMultiDeckState(actor, state);
     if (currentDeckItemId(actor) === deckId) await syncSystemResource(actor, "netrunning-overheat", overheat);
+    if(max>0 && overheat>=max && delta>0 && Number(runtime.overheat??0)<max) await runner.shutdown(actor,deckId);
+    runner.refresh(actor);
   } else if (kind === "threads") {
     if (delta <= -90) {
       await dismissBlackIceForDeck(actor, deckId);
@@ -6561,6 +6626,15 @@ function netrunningInteractiveControlFromEvent(event) {
 
 async function activateNetrunningInteractiveControl(element) {
   if (!element) return;
+  const messageId=element.closest?.("[data-message-id]")?.dataset?.messageId;
+  const record=messageId?game.messages?.get?.(messageId)?.flags?.[FLAG]:null;
+  const recipient=record?.runnerRecipient;
+  let fixed=null;
+  if(recipient && element.dataset.target!=="self" && element.dataset.damageRole!=="secondary" &&
+    (element.classList.contains("sf2e-net-damage") || element.classList.contains("sf2e-net-condition"))){
+    fixed=await fromUuid(recipient).catch(()=>null);
+    if(!fixed || fixed.documentName!=="Actor")return ui.notifications.warn("Цель этой проверки больше недоступна.");
+  }
 
   if (element.classList.contains("sf2e-net-damage")) {
     const actor = actorFromContext(element);
@@ -6568,7 +6642,7 @@ async function activateNetrunningInteractiveControl(element) {
     const control = controlDamageContext(element);
     const attackCompatible = control.attackCompatible;
     const sourceItem = attackCompatible ? await itemFromDamageContext(element, actor) : null;
-    const secondaryActor = control.role === 'secondary' ? await selectSecondaryDamageTarget(element) : null;
+    const secondaryActor = control.role === 'secondary' ? await selectSecondaryDamageTarget(element) : fixed;
     if (control.role === 'secondary' && !secondaryActor) return;
     const targetContext = secondaryActor ? { targetActor: secondaryActor, targetOptions: [...(secondaryActor.getSelfRollOptions?.('target') ?? []), ...networkTargetOptions(secondaryActor)], ambiguous: false } : element.dataset.target === "self"
       ? { targetActor: actor, targetOptions: [], ambiguous: false }
@@ -6591,7 +6665,7 @@ async function activateNetrunningInteractiveControl(element) {
   }
 
   if (element.classList.contains("sf2e-net-condition")) {
-    const actors = element.dataset.target === 'self' ? [actorFromContext(element)].filter(Boolean) : null;
+    const actors = element.dataset.target === 'self' ? [actorFromContext(element)].filter(Boolean) : fixed ? [fixed] : null;
     const origin = actorFromContext(element);
     if (!origin) return ui.notifications.warn('Источник этой карточки недоступен. Опубликуйте её заново от нужного персонажа.');
     await applyCondition(element.dataset.condition, Number(element.dataset.value || 1), actors, { duration: durationFromControl(element), origin, scope: element.dataset.conditionScope });
@@ -6668,3 +6742,177 @@ function installClickHandlers(rootDocument = globalThis.document) {
     await activateNetrunningInteractiveControl(element);
   }, { capture: true });
 }
+
+// Single adapter between the rules engine and Foundry document operations.
+async function runnerCheck(actor,options){
+  let captured, outcome, actual=options.dc;
+  const result=await rollComputersCheck(actor,{...options,includesHeat:options.rollOptions?.includes('netrunning:check:quickhack'),
+    callback:(roll,result,message,context)=>{captured=roll??message;outcome=result;actual=context.dc?.value??actual;}});
+  const roll=captured??result;
+  if(!roll)return null;
+  const total=extractRollTotal(roll);
+  const degrees={criticalFailure:0,failure:1,success:2,criticalSuccess:3};
+  return {total,degree:degrees[outcome]??degreeFromCheckRoll(roll,actual??0),roll,dc:actual};
+}
+
+function flagsForHeat(item){
+  return moduleCategory(item)==="quickhacks" && rules.failureHeat(item);
+}
+async function runnerOutcome(a,item,victim,degree,{arch=false}={}){
+  const raw=await enrichDescription(item,a,{context:'chat'});
+  const title=degreeLabel(degree);
+  let output=raw;
+  if(globalThis.document?.createElement){
+    const template=document.createElement('template');
+    template.innerHTML=raw;
+    if(degree===0 && flagsForHeat(item))template.content.querySelectorAll('.sf2e-net-resource[data-resource="overheat"][data-delta="1"]').forEach(e=>e.replaceWith(e.textContent+' (учтено)'));
+    const results=template.content.querySelector('.net-item-result');
+    if(results){
+      const children=Array.from(results.children);
+      const start=children.findIndex(el=>el.querySelector('strong')?.textContent.trim().replace(/:$/,'').toLowerCase()===title.toLowerCase());
+      if(start>=0){
+        const rows=[children[start]];
+        for(const row of children.slice(start+1)){
+          if(row.querySelector('strong')||row.matches('h2,h3'))break;
+          rows.push(row);
+        }
+        output=rows.map(el=>el.outerHTML).join('');
+      }
+    }
+  }
+  if(arch && !victim?.uuid && globalThis.document?.createElement){
+    // Session enemies are resolved by NET//ARCH. Keep the text without a second application control.
+    const card=document.createElement('template');card.innerHTML=output;
+    card.content.querySelectorAll('.sf2e-net-damage,.sf2e-net-condition,.sf2e-net-resource,.sf2e-net-effect').forEach(el=>el.replaceWith(el.textContent));
+    output=card.innerHTML;
+  }
+  const target=victim?.name?' · '+fu.escapeHTML(victim.name):'';
+  const content=buildModuleChatCard(item,`<p><b>${title}${target}</b></p>${output}`,a);
+  await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor:a}),content,flags:{[FLAG]:{
+    descriptionSlug:moduleSlug(item),outcome:degree,runnerRecipient:victim?.uuid??null,arch
+  }}});
+}
+
+async function swapScripts(actor,id,old,next){
+  const list=normalizedCompiledScriptIdsForDeck(actor,id);
+  if(!list.includes(old)||list.includes(next)||!quickhackOwnedSlugs(actor).has(next))throw Error('Выбор скриптов изменился.');
+  const multi=multiDeckState(actor);
+  for(const [key,d] of Object.entries(multi.decks)){
+    d.compiledQuickhackIds=key===id?list.map(k=>k===old?next:k):(d.compiledQuickhackIds??[]).filter(k=>k!==next);
+  }
+  await actor.update({[`flags.${FLAG}.multiDeck`]:multi,[`flags.${FLAG}.quickhackAssignments.-=${old}`]:null,
+    [`flags.${FLAG}.quickhackAssignments.${next}`]:id,[`flags.${FLAG}.compiledQuickhacks`]:multi.decks[id].compiledQuickhackIds});
+}
+
+async function attackProgram(a,item,enemy,counter=false){
+  if(!enemy||!item)return ui.notifications.warn('Для программы требуется цель.');
+  if(rules.used(a,'program:'+item.id))return ui.notifications.warn('Копия уже использована в этом раунде.');
+  const anti=softwareData(item).programType==='antiProgram', s=rules.session(a);
+  if(counter && s?.runnerBridge && enemy.type==='enemyNetrunner')return s.runnerCounterProgram(item,enemy);
+  const kind=anti?'program':moduleSlug(item)==='program-nervescrub'?'will':'computers';
+  let victim=null;
+  if(anti){
+    const options=eligibleProgramTargets(enemy);
+    const id=await runnerSelect('Выберите программу',options.map(i=>[i.id,i.name]));
+    victim=enemy.items?.get?.(id);
+    if(!victim)return;
+  }
+  const plan=enemy.isOwner||rules.has(enemy,'digital-double')?await runner.defend(enemy,a,'program',kind):{bonus:rules.defenseBonus(enemy,'program',kind)};
+  if(plan.miss)return;
+  const dc=(anti?programDefenseDc(enemy,victim):actorDefenseDc(enemy,kind))+plan.bonus;
+  const tracker=networkAttackTracker(a);
+  const result=await runnerCheck(a,{dc,label:item.name,target:enemy,defense:kind,modifier:counter?0:networkAttackMapPenalty(tracker.count),rollOptions:['action:netrunning:program','item:slug:'+moduleSlug(item)]});
+  if(!result)return;
+  if(!counter)await recordNetworkAttackUse(a,tracker);
+  await runner.save(a,{},[['program:'+item.id]]);
+  if(enemy.isOwner)await runner.afterDefense(enemy,a,plan,result.degree);
+  await runner.afterHostile(a,result.degree>=2);
+  await runnerOutcome(a,item,enemy,result.degree);
+  if(anti && result.degree>=2 && victim?.isOwner && ['program-sword','program-banhammer'].includes(moduleSlug(item))){
+    const effective=(moduleSlug(item)==='program-sword')===(moduleCategory(victim)==='blackIce');
+    const loss=1+Number(effective)+Number(result.degree===3);
+    await changeSoftwareIntegrity(enemy,victim.id,-loss);
+    if(technologyIntegrityCurrent(victim)===0 && rules.ready(a,'kill-process'))await runner.restore(a,'kill-process');
+  }
+  if(!counter)await runner.follow(a,moduleSlug(item),softwareData(item).actions);
+  return true;
+}
+async function consoleSoftware(a,item,free=false){
+  if(!item || !runner.installed(a).some(i=>i.id===item.id))return ui.notifications.warn('Сначала установите программу на текущую деку.');
+  if(technologyDestroyed(item)||technologyIntegrityCurrent(item)<=0)return ui.notifications.warn('Сначала отремонтируйте программу.');
+  const id=item.id,s=rules.session(a),active=runner.active(a).includes(id);
+  if(moduleCategory(item)==='blackIce'){
+    if(active)return rollBlackIce({actor:a,itemId:id,slug:moduleSlug(item),mode:'attack',free});
+    if(s?.runnerBridge)return s.launchOwnedIce(id);
+    return setSoftwareActive(a,id,true);
+  }
+  if(softwareThreadCost(item)>0){
+    if(s?.runnerBridge)return s.toggleOwnedSoftware(id,!active);
+    return setSoftwareActive(a,id,!active);
+  }
+  if(s?.runnerBridge)return s.useProgram(id);
+  return attackProgram(a,item,game.user.targets.size===1?selectedTargetActor():null);
+}
+let consoleTimer;
+function refreshRunner(a){
+  const app=netrunnerInterfaceApp;
+  if(!app?.rendered||app.nrPending||app.activeTab!=="combat"||a && app.actorId!==a.id)return;
+  clearTimeout(consoleTimer);
+  consoleTimer=setTimeout(()=>{if(app.rendered&&!app.nrPending)void app.render({force:true});},90);
+}
+const runner=createRunner({
+  refresh:refreshRunner, distance, check:runnerCheck, outcome:runnerOutcome, swapScripts, attackProgram, software:consoleSoftware,
+  actions:()=>getPackDocuments(MODULE_ID+'.netrunner-actions'),actionMeta:k=>ACTION_ROLL_META.get(k),
+  defense:k=>DEFENSE_LABELS[k]??'КС Компьютеров',signed:formatSigned,
+  activeSoftwareIdsForDeck, installedSoftwareIdsForDeck, deckDisplay, currentDeckItemId, netrunnerInterfaceLevel,
+  compiledScriptLimit, normalizedCompiledScriptIdsForDeck, visibleVirtualQuickhacks, virtualQuickhackBySlug, quickhackIsAvailable,
+  technologyDestroyed, technologyIntegrityCurrent, technologyIntegrityMax, programSlotsUsedForDeck, hardwareSlotsUsedForDeck,
+  threadUsageBreakdownForDeck, softwareSlotCost, softwareThreadCost, slotCapacityState, syncDeckRuntime,
+  summonedBlackIceHasToken, summonedBlackIceActor, summonBlackIce, changeSoftwareIntegrity, setSoftwareActive,
+  setSoftwareInstalled, changeResource, disconnectOwnedDeck, findModuleItem, actorDefenseDc, degreeLabel, getComputers,
+  cleanModuleName, chatDescriptionButton, enrichDescription, postModuleDescription, rollComputersCheck,
+  rollCloakCheck, cloakCheckState, clearCloakCheck, adjustCloakCheckValue, setCloakCheckValue, applyCondition,
+  rollDamage, rollNetworkAttack, applyManagedEffect
+});
+Hooks.on('targetToken',user=>{if(user===game.user)refreshRunner();});
+Hooks.on('updateToken',token=>{if(token.actor?.id===netrunnerInterfaceApp?.actorId || game.user?.targets?.has?.(token.object))refreshRunner();});
+Hooks.on('updateActor',(actor,changes)=>{if(changes.flags?.[FLAG])refreshRunner(actor);});
+function runnerOwner(actor){
+  if(!actor?.isOwner)return false;
+  const owner=Array.from(game.users??[]).filter(u=>u.active && !u.isGM && userOwnsActor(u,actor)).sort((l,r)=>l.id.localeCompare(r.id))[0];
+  return (owner??activeRelayGm())?.id===game.user.id;
+}
+for(const hook of ['createItem','updateItem','deleteItem'])Hooks.on(hook,item=>{
+  const a=item.actor;
+  if(!a || !moduleSlug(item))return;
+  refreshRunner(a);
+  if(item.type==='feat' && runnerOwner(a) && a.getFlag?.(FLAG,'multiDeck'))setTimeout(()=>void syncDeckRuntime(a),80);
+});
+Hooks.on('updateCombatant',(combatant,delta)=>{
+  const a=combatant.actor;
+  if(delta.initiative!=null && runnerOwner(a)&&rules.has(a,'fast-connection'))void runner.start(a,true);
+});
+Hooks.on('updateCombat',(combat,delta)=>{
+  if(delta.round==null&&delta.turn==null)return;
+  refreshRunner();
+  const a=combat.combatant?.actor;
+  if(runnerOwner(a)&&!rules.session(a)&&netrunnerInterfaceLevel(a)>0)void runner.start(a);
+});
+
+
+Hooks.on('createItem',item=>{
+  const a=item.actor;
+  if(item.type==='condition' && conditionDocumentSlug(item)==='unconscious' && runnerOwner(a) && rules.has(a,'zero-latency-disconnect')){
+    const session=rules.session(a);
+    if(session?.runnerBridge)void session.unsafeDisconnect('unconscious');
+    else if(rules.state(a).connected)void runner.disconnect(a,'unconscious');
+  }
+});
+Hooks.on('updateToken',(doc,delta,options)=>{
+  const a=doc.actor;
+  if(!runnerOwner(a)||!rules.state(a).direct||!rules.has(a,'zero-latency-disconnect')||
+    (delta.x==null&&delta.y==null)||!(options?.forcedMovement||options?.movement?.forced))return;
+  const session=rules.session(a);
+  if(session?.runnerBridge)void session.unsafeDisconnect('forced-move');
+  else void runner.disconnect(a,'forced-move');
+});
