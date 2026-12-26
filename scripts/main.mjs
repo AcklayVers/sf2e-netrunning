@@ -43,7 +43,7 @@ import {
 } from './netrunning-actions.mjs';
 
 const MODULE_ID = "sf2e-netrunning";
-const VERSION = "3.17.0";
+const VERSION = "3.17.1";
 const BLACK_ICE_ACTOR_ARTWORK = Object.freeze({"black-ice-asp":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-asp.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-asp.webp"},"black-ice-blackwall-harrower":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-blackwall-harrower.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-blackwall-harrower.webp"},"black-ice-blackwall-sentinel":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-blackwall-sentinel.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-blackwall-sentinel.webp"},"black-ice-dragon":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-dragon.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-dragon.webp"},"black-ice-giant":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-giant.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-giant.webp"},"black-ice-hellhound":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-hellhound.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-hellhound.webp"},"black-ice-killer":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-killer.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-killer.webp"},"black-ice-kraken":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-kraken.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-kraken.webp"},"black-ice-liche":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-liche.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-liche.webp"},"black-ice-memory-leech":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-memory-leech.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-memory-leech.webp"},"black-ice-overclock-hound":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-overclock-hound.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-overclock-hound.webp"},"black-ice-proxy-hunter":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-proxy-hunter.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-proxy-hunter.webp"},"black-ice-queue-breaker":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-queue-breaker.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-queue-breaker.webp"},"black-ice-rabid-seed":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-rabid-seed.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-rabid-seed.webp"},"black-ice-rabid-swarm":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-rabid-swarm.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/2070/black-ice-rabid-swarm.webp"},"black-ice-raven":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-raven.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-raven.webp"},"black-ice-sabertooth":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-sabertooth.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-sabertooth.webp"},"black-ice-scorpion":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-scorpion.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-scorpion.webp"},"black-ice-skunk":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-skunk.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-skunk.webp"},"black-ice-wisp":{"icon":"modules/sf2e-netrunning/assets/icons/illustrated/blackIce/black-ice-wisp.webp","actor":"modules/sf2e-netrunning/assets/tokens/digital-actors/black-ice-wisp.webp"}});
 const ACTOR_MIGRATION_VERSION = "3.15.42";
 const VIRTUAL_QUICKHACK_MIGRATION = "3.15.44";
@@ -4139,6 +4139,7 @@ function moduleChatLevelLabel(document) {
   if (category === "actions") return MODULE_CATEGORY_LABELS.actions;
   if (category === "effects") return "Эффект Нетраннинга";
   if (category === "feats") return `Способность ${level}`;
+  if (category === "quickhacks") return `Интерфейс ${Number(softwareData(document).interface ?? 1)}`;
   return `Предмет ${level}`;
 }
 
@@ -4352,6 +4353,7 @@ async function buildNetrunnerInterfaceHtml(actorId = null, activeTab = "deck", s
   if (!actor) return `<div class="netrunner-ui-empty"><h2>Нет доступного персонажа</h2><p>Создайте персонажа SF2e или назначьте его пользователю.</p></div>`;
   // Рендер интерфейса не изменяет способности или их system.location.
   // Миграции выполняются один раз перед открытием окна либо вручную кнопкой синхронизации.
+  if(activeTab==="combat")return consoleHtml(app,actor,runner);
   const canEdit = actor.isOwner;
   const disabled = canEdit ? "" : "disabled";
   const computers = getComputers(actor);
@@ -4362,7 +4364,6 @@ async function buildNetrunnerInterfaceHtml(actorId = null, activeTab = "deck", s
   const available = new Set(availableQuickhackSlugs(interfaceLevel));
   const actorOptions = actors.map((entry) => `<option value="${entry.id}" ${entry.id === actor.id ? "selected" : ""}>${fu.escapeHTML(entry.name)}</option>`).join("");
 
-  if(activeTab==="combat")return consoleHtml(app,actor,runner,actorOptions);
   const deckItems = actorModuleItems(actor, "cyberdecks");
   const connectedIds = connectedDeckIds(actor);
   const connectedSet = new Set(connectedIds);
@@ -4600,11 +4601,19 @@ async function buildNetrunnerInterfaceHtml(actorId = null, activeTab = "deck", s
     : "";
 
   const deckTab = `<section class="net-ui-tab-content${gmMode ? " net-ui-gm-deck-tab" : ""}">${gmMode ? gmLibraryBlock("cyberdecks", gmLibraries.cyberdecks, actor, "Кибердеки") : ""}<div class="net-ui-deck-layout">
-    <div class="net-ui-panel net-ui-active-deck-panel"><h2>Кибердеки · подключено ${connectedIds.length}/3</h2><div class="net-ui-deck-tab-body">${connectDeckControls}<button data-net-action="sync-items" ${disabled}>Синхронизировать предметы</button>${deckRangeEditor}<h3>${fu.escapeHTML(activeDeck?.name ?? "Текущая кибердека не выбрана")}</h3><p>${activeDeck ? `Дальность ${Number(activeDeck.range ?? 0)} фт. · бонус Компьютеров ${formatSigned(activeDeck.bonus ?? 0)}.` : "Выберите одну из подключённых дек текущей. Переключение стоит 1 действие."}</p>${activeDeck ? capacityCards(activeDeck, slots, threads) : ""}${deckDescriptionBlock}</div></div>
+    <div class="net-ui-panel net-ui-active-deck-panel"><h2>Кибердеки · подключено ${connectedIds.length}/3</h2><div class="net-ui-deck-tab-body">${connectDeckControls}<div class="net-ui-button-row"><button data-net-action="runner-prepare" ${disabled}>Ежедневные приготовления</button>${rules.has(actor,"long-range-intrusion")?`<button data-net-action="runner-range" ${disabled}>Дальнее вторжение</button>`:""}</div><button data-net-action="sync-items" ${disabled}>Синхронизировать предметы</button>${deckRangeEditor}<h3>${fu.escapeHTML(activeDeck?.name ?? "Текущая кибердека не выбрана")}</h3><p>${activeDeck ? `Дальность ${Number(activeDeck.range ?? 0)} фт. · бонус Компьютеров ${formatSigned(activeDeck.bonus ?? 0)}.` : "Выберите одну из подключённых дек текущей. Переключение стоит 1 действие."}</p>${activeDeck ? capacityCards(activeDeck, slots, threads) : ""}${deckDescriptionBlock}</div></div>
     <div class="net-ui-panel net-ui-resources-panel"><h2>Ресурсы текущей деки <span class="net-ui-scroll-hint"><i class="fa-solid fa-computer-mouse"></i> прокрутка</span></h2><div class="net-ui-resource-tab"><div><span>Свободные потоки</span><strong>${freeThreads}/${threadsMax}</strong><small>Программы ${threads.programs}; Чёрный ЛЁД ${threads.blackIce}</small></div><div class="net-ui-button-row"><button data-net-action="resource" data-kind="threads" data-delta="-99" data-deck-id="${fu.escapeHTML(currentDeckId ?? "")}" ${activeDeck ? disabled : "disabled"}>Остановить всё на этой деке</button></div><div><span>Перегрев</span><strong>${overheat}/${overheatMax}</strong></div><div class="net-ui-button-row"><button data-net-action="resource" data-kind="overheat" data-delta="-1" data-deck-id="${fu.escapeHTML(currentDeckId ?? "")}" ${activeDeck ? disabled : "disabled"}>−1</button><button data-net-action="resource" data-kind="overheat" data-delta="1" data-deck-id="${fu.escapeHTML(currentDeckId ?? "")}" ${activeDeck ? disabled : "disabled"}>+1</button><button data-net-action="resource" data-kind="overheat" data-delta="-99" data-deck-id="${fu.escapeHTML(currentDeckId ?? "")}" ${activeDeck ? disabled : "disabled"}>Сброс</button></div><div class="net-ui-cloak-card ${cloakCheck ? "is-recorded" : ""}"><span>КС Плаща</span><strong>${cloakCheck?.value ?? "—"}</strong><small>${cloakCheck ? "последнее значение сохранено" : "бросок ещё не записан"}</small><label>Ручное значение<input type="number" min="0" max="99" value="${cloakCheck?.value ?? ""}" data-net-cloak-input ${disabled}></label></div><div class="net-ui-button-row net-ui-cloak-actions"><button data-net-action="roll-cloak" ${disabled}><i class="fa-solid fa-user-secret"></i> Бросок Плаща</button><button data-net-action="set-cloak" ${disabled}>Записать</button><button data-net-action="adjust-cloak" data-delta="-1" ${cloakCheck ? disabled : "disabled"}>−1</button>${actorHasModuleItem(actor, "ghost-protocol") ? `<button data-net-action="adjust-cloak" data-delta="-2" ${cloakCheck ? disabled : "disabled"} title="Призрачный протокол">Протокол −2</button>` : ""}<button data-net-action="adjust-cloak" data-delta="1" ${cloakCheck ? disabled : "disabled"}>+1</button><button data-net-action="clear-cloak" ${cloakCheck ? disabled : "disabled"}>Сбросить КС</button></div></div></div>
   </div></section>`;
 
-  const actionsTab = `<section class="net-ui-tab-content net-ui-panel"><h2>Основные действия Нетраннера</h2><div class="net-ui-action-note">Эти действия загружаются из библиотеки модуля и доступны только в интерфейсе. Они не занимают место на листе персонажа.</div>${searchToolbar("actions", "Поиск действий", searchQueries.actions)}<div class="net-ui-scroll" data-net-search-scope="actions">${actionRows}</div></section>`;
+  const knownFeats = activeTab==="actions" ? actorModuleItems(actor,"feats").filter(item=>!item.suppressed)
+    .sort((a,b)=>a.system.level.value-b.system.level.value) : [];
+  const featReference = knownFeats.length ? `<details class="nr-feat-reference">
+    <summary>Способности персонажа · ${knownFeats.length}</summary>
+    ${(await Promise.all(knownFeats.map(async item=>`<details data-net-search-item data-net-search-text="${fu.escapeHTML(item.name)}" data-item-id="${fu.escapeHTML(item.id)}" data-net-slug="${fu.escapeHTML(moduleSlug(item))}">
+      <summary>Ур. ${Number(item.system.level.value)} · ${fu.escapeHTML(cleanModuleName(item.name))}</summary>
+      ${await enrichDescription(item,actor)}
+    </details>`))).join("")}</details>` : "";
+  const actionsTab = `<section class="net-ui-tab-content net-ui-panel"><h2>Основные действия Нетраннера</h2><div class="net-ui-action-note">Эти действия загружаются из библиотеки модуля и доступны только в интерфейсе. Они не занимают место на листе персонажа.</div>${searchToolbar("actions", "Поиск действий", searchQueries.actions)}<div class="net-ui-scroll" data-net-search-scope="actions">${featReference}${actionRows}</div></section>`;
   const quickhackTab = `<section class="net-ui-tab-content net-ui-panel net-ui-quickhack-tab"><h2>Быстрые скрипты Интерфейса · ${compiled.length}/${compiledLimit}</h2><p class="net-ui-muted">Скрипты находятся только в Интерфейсе Нетраннера и не добавляются в инвентарь персонажа.</p>${scriptDeckNotice}${gmMode ? gmLibraryBlock("quickhacks", gmLibraries.quickhacks, actor, "Быстрые скрипты") : ""}${searchToolbar("quickhacks", "Поиск скриптов", searchQueries.quickhacks)}<div class="net-ui-scroll" data-net-search-scope="quickhacks">${quickhackRows}</div></section>`;
   const compiledTab = `<section class="net-ui-tab-content net-ui-panel net-ui-quickhack-tab net-ui-compiled-tab"><h2>Скомпилированные скрипты · ${compiledCards.length}</h2><p class="net-ui-muted">Только скомпилированные скрипты из кибердек персонажа. Снятие, броски и переключение дек доступны здесь без добавления предметов в инвентарь.</p>${searchToolbar("compiled", "Поиск скомпилированных скриптов", searchQueries.compiled)}<div class="net-ui-scroll" data-net-search-scope="compiled">${compiledRows}</div></section>`;
   const programTab = `<section class="net-ui-tab-content net-ui-panel"><h2>Программы, занимающие программные слоты · ${pUsed}/${slots.programMaxNow}</h2>${gmMode ? gmLibraryBlock("programs", gmLibraries.programs, actor, "Программы") : ""}${searchToolbar("programs", "Поиск программ", searchQueries.programs)}<div class="net-ui-program-scroll" data-net-search-scope="programs">${programRows}</div></section>`;
@@ -4858,6 +4867,11 @@ class NetrunnerInterfaceApplication extends ApplicationV2Base {
           }
           if (visible) shown += 1;
         }
+        const reference=scope.querySelector(".nr-feat-reference");
+        if(reference){
+          reference.hidden=!!query&&!reference.querySelector("[data-net-search-item]:not([hidden])");
+          if(query && !reference.hidden)reference.open=true;
+        }
         if (empty) empty.hidden = !(query && items.length > 0 && shown === 0);
       };
 
@@ -4909,6 +4923,11 @@ class NetrunnerInterfaceApplication extends ApplicationV2Base {
           case "open-digital-actors": await openDigitalActors(); break;
           case "open-builder": await openNetrunnerBuilder(actor); break;
           case "roll-computers": await rollComputersCheck(actor); break;
+          case "runner-prepare":
+          case "runner-range":
+            if(actor.isOwner)await runner.use(actor,target.dataset.netAction==="runner-prepare"?"prepare":"range");
+            await this.render({force:true});
+            break;
           case "roll-action": await runner.action(actor,target.dataset.slug); break;
           case "roll-cloak": await runner.action(actor,"cloak-net"); break;
           case "set-cloak": await setCloakCheckValue(actor, root.querySelector("[data-net-cloak-input]")?.value); await this.render({ force: true }); break;
@@ -6627,16 +6646,30 @@ function netrunningInteractiveControlFromEvent(event) {
 async function activateNetrunningInteractiveControl(element) {
   if (!element) return;
   const messageId=element.closest?.("[data-message-id]")?.dataset?.messageId;
-  const record=messageId?game.messages?.get?.(messageId)?.flags?.[FLAG]:null;
+  // Self-ICE restores the control class only during its synchronous click relay.
+  // Snapshot the authorized action before resolving the recipient asynchronously.
+  const isDamage=element.classList.contains("sf2e-net-damage");
+  const isCondition=element.classList.contains("sf2e-net-condition");
+  const message=messageId?game.messages?.get?.(messageId):null;
+  const record=message?.flags?.[FLAG];
   const recipient=record?.runnerRecipient;
   let fixed=null;
   if(recipient && element.dataset.target!=="self" && element.dataset.damageRole!=="secondary" &&
-    (element.classList.contains("sf2e-net-damage") || element.classList.contains("sf2e-net-condition"))){
+    (isDamage || isCondition)){
     fixed=await fromUuid(recipient).catch(()=>null);
+    if(!fixed && recipient.includes(".Token.") && recipient.includes(".Actor.")){
+      const token=await fromUuid(recipient.split(".Actor.")[0]).catch(()=>null);
+      if(token?.actor?.uuid===recipient)fixed=token.actor;
+    }
     if(!fixed || fixed.documentName!=="Actor")return ui.notifications.warn("Цель этой проверки больше недоступна.");
+    // The current selection may differ from the original recipient of this script.
+    const blocks=fixed.flags?.["cyberpunk-equipment-library"]?.selfIce1640Blocks;
+    if(blocks && Object.values(blocks).some(entry=>entry?.message===(message.uuid??message.id))){
+      return ui.notifications.warn("Self-ICE перехватил этот скрипт для исходной цели.");
+    }
   }
 
-  if (element.classList.contains("sf2e-net-damage")) {
+  if (isDamage) {
     const actor = actorFromContext(element);
     if (!actor) return ui.notifications.warn('Источник этой карточки недоступен. Опубликуйте её заново от нужного персонажа.');
     const control = controlDamageContext(element);
@@ -6664,7 +6697,7 @@ async function activateNetrunningInteractiveControl(element) {
     return;
   }
 
-  if (element.classList.contains("sf2e-net-condition")) {
+  if (isCondition) {
     const actors = element.dataset.target === 'self' ? [actorFromContext(element)].filter(Boolean) : fixed ? [fixed] : null;
     const origin = actorFromContext(element);
     if (!origin) return ui.notifications.warn('Источник этой карточки недоступен. Опубликуйте её заново от нужного персонажа.');
@@ -6758,6 +6791,26 @@ async function runnerCheck(actor,options){
 function flagsForHeat(item){
   return moduleCategory(item)==="quickhacks" && rules.failureHeat(item);
 }
+function appendDamageButtons(card,actor){
+  const actions=document.createElement('div');
+  actions.className='nr-damage-actions';
+  for(const control of card.content.querySelectorAll('.sf2e-net-damage')){
+    const {role,persistent}=controlDamageContext(control);
+    const {formula,tier,multiplier}=control.dataset;
+    const dice=formula || `${damageDice(actorLevel(actor),tier)}d6`;
+    const label=persistent?'Продолжительный урон':role==='secondary'?'Вторичный урон':role==='feedback'?'Обратная связь':'Бросить урон';
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='sf2e-net-damage nr-roll-damage';
+    Object.assign(button.dataset,control.dataset);
+    if(persistent)button.dataset.persistent='true';
+    button.title=control.textContent.trim();
+    button.textContent=`${label} · ${dice}${Number(multiplier)>1?' × '+Number(multiplier):''}`;
+    control.replaceWith(button.title);
+    actions.append(button);
+  }
+  if(actions.childElementCount)card.content.append(actions);
+}
 async function runnerOutcome(a,item,victim,degree,{arch=false}={}){
   const raw=await enrichDescription(item,a,{context:'chat'});
   const title=degreeLabel(degree);
@@ -6771,6 +6824,8 @@ async function runnerOutcome(a,item,victim,degree,{arch=false}={}){
       const children=Array.from(results.children);
       const start=children.findIndex(el=>el.querySelector('strong')?.textContent.trim().replace(/:$/,'').toLowerCase()===title.toLowerCase());
       if(start>=0){
+        // The header already includes the degree and recipient.
+        children[start].querySelector('strong').remove();
         const rows=[children[start]];
         for(const row of children.slice(start+1)){
           if(row.querySelector('strong')||row.matches('h2,h3'))break;
@@ -6780,10 +6835,14 @@ async function runnerOutcome(a,item,victim,degree,{arch=false}={}){
       }
     }
   }
-  if(arch && !victim?.uuid && globalThis.document?.createElement){
-    // Session enemies are resolved by NET//ARCH. Keep the text without a second application control.
+  if(globalThis.document?.createElement){
     const card=document.createElement('template');card.innerHTML=output;
-    card.content.querySelectorAll('.sf2e-net-damage,.sf2e-net-condition,.sf2e-net-resource,.sf2e-net-effect').forEach(el=>el.replaceWith(el.textContent));
+    if(arch && !victim?.uuid){
+      // Session enemies are resolved by NET//ARCH. Never offer a second application.
+      card.content.querySelectorAll('.sf2e-net-damage,.sf2e-net-condition,.sf2e-net-resource,.sf2e-net-effect').forEach(el=>el.replaceWith(el.textContent));
+    }else{
+      appendDamageButtons(card,a);
+    }
     output=card.innerHTML;
   }
   const target=victim?.name?' · '+fu.escapeHTML(victim.name):'';

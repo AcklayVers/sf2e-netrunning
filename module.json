@@ -2,7 +2,7 @@
   "id": "sf2e-netrunning",
   "title": "Нетраннинг для Starfinder 2e",
   "description": "Нетраннинг для Starfinder 2e. Боевой интерфейс, архетип Нетраннера, четыре подкласса и интеграция NET//ARCH.",
-  "version": "3.17.0",
+  "version": "3.17.1",
   "authors": [
     {
       "name": "Acklay Vers & OpenAI"
@@ -278,5 +278,5 @@
   ],
   "url": "https://github.com/AcklayVers/sf2e-netrunning",
   "manifest": "https://github.com/AcklayVers/sf2e-netrunning/releases/latest/download/module.json",
-  "download": "https://github.com/AcklayVers/sf2e-netrunning/releases/download/v3.17.0/sf2e-netrunning.zip"
+  "download": "https://github.com/AcklayVers/sf2e-netrunning/releases/download/v3.17.1/sf2e-netrunning.zip"
 }

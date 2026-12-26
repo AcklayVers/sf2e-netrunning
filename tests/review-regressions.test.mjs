@@ -78,3 +78,37 @@ test('secondary and target resource controls use chosen recipient context instea
  await c.activateNetrunningInteractiveControl(element);assert.equal(damageArgs.targetActor,secondary);assert.equal(damageArgs.attackCompatible,false);
  element.classList.contains=cls=>cls==='sf2e-net-resource';await c.activateNetrunningInteractiveControl(element);assert.equal(resourceArgs[2],secondary);assert.equal(resourceArgs[3],'victim-deck');
 });
+
+test('Self-ICE relay preserves authorized damage, persistent damage and conditions after UUID lookup',async()=>{
+ const actor={uuid:'Actor.source'}, recipient={documentName:'Actor',uuid:'Actor.fixed',flags:{}};
+ const message={id:'m1',uuid:'ChatMessage.m1',flags:{[FLAG]:{descriptionSlug:'quickhack-overheat',runnerRecipient:recipient.uuid}}};
+ const damage=[],conditions=[],warnings=[];
+ const c={...descriptions,...timing,FLAG,game:{messages:new Map([[message.id,message]])},
+   fromUuid:async uuid=>uuid===recipient.uuid?recipient:null,actorFromContext:()=>actor,itemFromDamageContext:async()=>({}),
+   rollDamage:async args=>damage.push(args),applyCondition:async(...args)=>conditions.push(args),
+   ui:{notifications:{warn:m=>warnings.push(m)}}};
+ vm.createContext(c);vm.runInContext(fn('function netrunningInteractiveControlFromEvent(', '\nfunction installClickHandlers('),c);
+ async function relay(kind,attrs={}){
+   const cls='sf2e-net-'+kind,classes=new Set();
+   const el={dataset:{...attrs,cpel1640NetControl:kind},textContent:'Урон [cpel-net-origin:m1]',
+     closest:s=>s==='[data-message-id]'?{dataset:{messageId:message.id}}:classes.has(cls)&&s.includes('.'+cls)?el:null,
+     classList:{contains:k=>classes.has(k)}};
+   assert.equal(c.netrunningInteractiveControlFromEvent({target:el}),null);
+   classes.add(cls);
+   const pending=c.activateNetrunningInteractiveControl(c.netrunningInteractiveControlFromEvent({target:el}));
+   classes.clear();
+   await pending;
+ }
+ await relay('damage',{tier:'standard',multiplier:'2',damageType:'fire'});
+ await relay('damage',{formula:'2d6',persistent:'true',damageRole:'persistent',damageType:'fire'});
+ await relay('condition',{condition:'stunned',value:'1'});
+ assert.equal(damage.length,2);
+ assert.equal(damage[0].multiplier,2);assert.equal(damage[0].targetActor,recipient);
+ assert.match(damage[0].flavor,/cpel-net-origin:m1/);
+ assert.equal(damage[1].persistent,true);assert.equal(damage[1].formula,'2d6');assert.equal(damage[1].multiplier,1);
+ assert.equal(conditions[0][2][0],recipient);
+ recipient.flags['cyberpunk-equipment-library']={selfIce1640Blocks:{m1:{message:message.uuid}}};
+ await relay('damage');await relay('condition');
+ message.flags[FLAG].runnerRecipient='Actor.deleted';await relay('damage');
+ assert.equal(damage.length,2);assert.equal(conditions.length,1);assert.equal(warnings.length,3);
+});

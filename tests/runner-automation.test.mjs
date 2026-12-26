@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import * as R from '../scripts/runner-rules.mjs';
 import {createRunner} from '../scripts/runner-engine.mjs';
 import {commands} from '../scripts/runner-abilities.mjs';
+import {consoleHtml} from '../scripts/runner-console.mjs';
 const ns=R.NS, read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const manifest=JSON.parse(read('module.json'));
 const feats=read(manifest.packs.find(p=>p.name==='netrunner-feats-v2').path+'.db').trim().split('\n').map(s=>JSON.parse(s));
@@ -155,4 +156,39 @@ test('extreme heat shuts down the current deck if no reaction is available',asyn
   const a=actor(),{r,deck}=engine(a);
   await r.shutdown(a,'deck');
   assert.equal(deck.itemId,null);
+});
+
+test('combat console offers only usable feat commands and shows manual turn controls on demand',async()=>{
+  const a=actor('netrunner-dedication','expanded-cache','ghost-protocol','hot-swap','counterhack');
+  for(const i of a.items)i.system={level:{value:4},actionType:{value:'free'}};
+  a.items.at(-1).suppressed=true;
+  const {r}=engine(a);
+  Object.assign(r.io,{
+    distance:()=>null,visibleVirtualQuickhacks:async()=>[],actions:async()=>[],
+    enrichDescription:async()=>'',chatDescriptionButton:()=>'',compiledScriptLimit:()=>5,
+    threadUsageBreakdownForDeck:()=>({total:0}),signed:String,getComputers:()=>8
+  });
+  Object.assign(r,{origin:()=>null,installed:()=>[],active:()=>[]});
+  game.combat=null;
+  const app={consoleGroup:3};
+  const render=()=>consoleHtml(app,a,r);
+  const html=await render();
+  assert.equal(html.match(/data-nr="group"/g).length,4);
+  assert.match(html,/data-nr="run" data-id="hot-swap"/);
+  assert.match(html,/Заменить скрипт/);
+  assert.doesNotMatch(html,/expanded-cache|ghost-protocol|counterhack|<footer|В РАБОТЕ|Архетип|Подклассы|Следующий ход/);
+  assert.match(html,/data-nr="unsafe"/);
+  const f=a.flags[ns];
+  f.runner={marks:[R.mark(a,'attempt:one','turn')]};
+  assert.match(await render(),/Следующий ход/);
+  f.runner.round=2;
+  assert.doesNotMatch(await render(),/Следующий ход/);
+  f.runner.cold={id:'manual',through:2};
+  assert.match(await render(),/Следующий ход/);
+  game.combat={id:'combat',started:true,round:3,turn:0};
+  assert.doesNotMatch(await render(),/Следующий ход/);
+  assert.match(await render(),/Раунд 3 · Ход 1/);
+  app.consoleGroup=4;
+  assert.doesNotMatch(await render(),/data-nr="unsafe"|Архетип/);
+  assert.equal(app.consoleGroup,0);
 });
